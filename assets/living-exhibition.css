@@ -1,0 +1,72 @@
+/* LEN: public exhibition is separate from the canonical owner-editable work grid. */
+#works[data-living-exhibition] {height:auto!important;min-height:0!important;overflow:visible!important;content-visibility:visible!important;}
+#works[data-living-exhibition] > .works-exhibit__intro,
+#works[data-living-exhibition] .works-exhibit__scene,
+#works[data-living-exhibition] .works-step-rail,
+#works[data-living-exhibition] .works-exhibit__hud,
+#works[data-living-exhibition] .works-loop-controls,
+#works[data-living-exhibition] .works-touch-aura {display:none!important;}
+html:not(.editing) #works[data-living-exhibition] > .works-exhibit__scroll {display:none!important;}
+#len-living-stage {position:relative;display:block;width:100%;height:clamp(460px,76svh,950px);margin:0 auto;overflow:hidden;isolation:isolate;perspective:1200px;touch-action:pan-y;outline:none;}
+#len-living-stage:focus-visible {outline:1px solid currentColor;outline-offset:4px;}
+#len-living-stage .len-exhibit-photo {position:absolute;display:block;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:pointer;transform-origin:center;overflow:visible;appearance:none;touch-action:pan-y;}
+#len-living-stage .len-exhibit-photo img {display:block;width:100%;height:100%;object-fit:contain;object-position:center;max-width:none;max-height:none;border-radius:0;box-shadow:none;pointer-events:none;transform:none;filter:none;opacity:1;}
+#len-living-stage .len-exhibit-photo:focus-visible {outline:1px solid currentColor;outline-offset:5px;}
+#len-living-stage .len-exhibit-photo[aria-hidden=true] {pointer-events:none;}
+html.editing #len-living-stage {display:none!important;}
+html.editing #works[data-living-exhibition] > .works-exhibit__scroll,
+html.editing #works[data-living-exhibition] .works-exhibit__sticky {display:block!important;position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;transform:none!important;}
+html.editing #works[data-living-exhibition] .works-grid {position:relative!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important;gap:20px!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;transform:none!important;}
+html.editing #works[data-living-exhibition] .work-card {position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;transform:none!important;opacity:1!important;visibility:visible!important;filter:none!important;pointer-events:auto!important;margin:0!important;}
+html.editing #works[data-living-exhibition] .work-card .media {position:relative!important;display:grid!important;place-items:center!important;inset:auto!important;width:100%!important;height:220px!important;min-height:120px!important;transform:none!important;opacity:1!important;pointer-events:auto!important;}
+html.editing #works[data-living-exhibition] .work-card img:not([hidden]) {display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;position:relative!important;transform:none!important;}
+html.editing #works[data-living-exhibition] .work-card figcaption {display:block!important;position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;}
+#gallery-page .gallery-page__item img {object-fit:contain!important;}
+#gallery-page .gallery-page__item figcaption,#gallery-page #gallery-page-counter {display:none!important;}
+#gallery-page #gallery-page-title {font-size:clamp(12px,1.2vw,17px)!important;}
+@media(max-width:900px){#len-living-stage{height:clamp(340px,67svh,720px);perspective:850px;}html.editing #works[data-living-exhibition] .works-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}#gallery-page #gallery-page-title{font-size:12px!important;}}
+html:not(.editing) #work-clear-all{display:none!important;}
+html.editing #works[data-living-exhibition] .works-grid{scroll-snap-type:none!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;}
+html.editing #works[data-living-exhibition] .work-card .media{aspect-ratio:auto!important;}
+html.editing #works[data-living-exhibition] .work-card figcaption>*{opacity:1!important;visibility:visible!important;}
+
+/* V63: viewport-sized exhibition, long native scroll corridor on mobile. */
+html:not(.editing) #works[data-living-exhibition] {
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  padding:0!important;margin:0!important;min-height:100vh!important;min-height:100svh!important;
+  height:100vh!important;height:100svh!important;scroll-margin-top:0!important;
+  overflow:visible!important;contain:none!important;
+}
+html:not(.editing) #works[data-living-exhibition] #len-living-stage {
+  box-sizing:border-box;width:100%!important;max-width:none!important;
+  height:100vh!important;height:100svh!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;perspective:clamp(850px,85vw,1550px);
+}
+@media(max-width:900px){
+ html:not(.editing) #works[data-living-exhibition] {height:340vh!important;height:340svh!important;min-height:340svh!important;}
+ html:not(.editing) #works[data-living-exhibition] #len-living-stage {position:sticky!important;top:0!important;perspective:1000px;}
+}
+
+/* V64: a full viewport of negative space; geometry is assigned by the sparse curator. */
+#len-living-stage {transform-style:preserve-3d;}
+#len-living-stage .len-exhibit-photo {backface-visibility:visible;}
+
+/* V67: the exhibition has no public navigation or overlay controls. */
+html.len-exhibit-immersive:not(.editing) :is(.site-header, .floating-controls, .mobile-booking-bar, .scroll-progress, .owner-tools, #mobile-nav) {
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:opacity 320ms cubic-bezier(.22,1,.36,1),visibility 0s linear 320ms!important;
+}
+html.len-exhibit-immersive:not(.editing) :is(.site-header, .floating-controls, .mobile-booking-bar, .owner-tools, #mobile-nav) * {
+  pointer-events:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html.len-exhibit-immersive:not(.editing) :is(.site-header, .floating-controls, .mobile-booking-bar, .scroll-progress, .owner-tools, #mobile-nav){transition:none!important;}
+}
+
+/* V78: the inner image alone follows the mouse; the outer card remains
+   the stable hit target and is owned exclusively by scene choreography. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #len-living-stage .len-exhibit-photo > img {transform-origin:50% 50%;transition:none;}
+}

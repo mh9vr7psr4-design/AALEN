@@ -73,6 +73,7 @@
       let activeImageSlot = null;
       let selectedGalleryIndexes = new Set();
       let fileAction = "add";
+      let imageImportBusy = false;
       let toastTimer = 0;
       let introFrame = 0;
       let introLeaving = false;
@@ -977,7 +978,7 @@
         galleryGroupNote.value = note;
         galleryReplaceCover.textContent = gallery.length ? "更换封面" : "添加封面";
         galleryDeleteGroup.hidden = !workCard;
-        galleryDeleteGroup.disabled = !workCard || document.querySelectorAll("#works .work-card").length <= 1;
+        galleryDeleteGroup.disabled = !workCard;
         renderGallerySelection(gallery);
         updateGalleryGroupNavigator();
       };
@@ -1051,6 +1052,7 @@
       };
 
       const chooseGalleryFiles = (action) => {
+        if (imageImportBusy) { showToast("正在处理图片，请稍候"); return; }
         if (!activeImageSlot) return;
         fileAction = action;
         fileInput.multiple = action === "add";
@@ -1253,10 +1255,6 @@
         const workCard = activeImageSlot?.closest(".work-card");
         if (!workCard) return;
         const cards = Array.from(worksGrid?.querySelectorAll(".work-card") || []);
-        if (cards.length <= 1) {
-          showToast("至少需要保留 1 个作品组");
-          return;
-        }
         const label = getSlotLabel(activeImageSlot, activeImageSlot.querySelector("[data-photo]"));
         if (!window.confirm(`确定删除“${label}”整个作品组吗？`)) return;
         workCard.remove();
@@ -1272,92 +1270,134 @@
       });
 
       addWorkGroupButton.addEventListener("click", createWorkGroup);
+      document.getElementById("work-clear-all")?.addEventListener("click", () => {
+        if (!isLocalFile || !worksGrid) return;
+        if (!window.confirm("清空全部作品组？首页照片不受影响。建议先导出备份；操作不会删除磁盘上的原始素材。")) return;
+        if (!editing) setEditing(true);
+        closeGalleryManager(); activeImageSlot = null; selectedGalleryIndexes = new Set();
+        worksGrid.querySelectorAll(".work-card").forEach(card => card.remove());
+        refreshEditableItems(); refreshImageSlots(); announceWorksChange("clear-all"); markAutosaveDirty();
+        showToast("作品组已清空，可新增作品组并导入新照片");
+      });
       galleryManagerClose.addEventListener("click", closeGalleryManager);
       galleryManager.addEventListener("click", (event) => {
         if (event.target === galleryManager) closeGalleryManager();
       });
 
-      const loadImage = (file) => new Promise((resolve, reject) => {
-        const image = new Image();
-        const objectUrl = URL.createObjectURL(file);
-        image.onload = () => {
-          URL.revokeObjectURL(objectUrl);
-          resolve(image);
-        };
-        image.onerror = () => {
-          URL.revokeObjectURL(objectUrl);
-          reject(new Error("无法读取图片"));
-        };
-        image.src = objectUrl;
+      // Local-only import: decode one image at a time, preserve the aspect ratio,
+      // retain already optimized photos, and embed only a web-ready copy of large photos.
+      const blobDataUrl = (blob) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("无法读取图片数据"));
+        reader.readAsDataURL(blob);
       });
-
-      const compressImage = async (file, options = {}) => {
-        const image = await loadImage(file);
-        const maxEdge = options.maxEdge || 2400;
-        const quality = options.quality || .89;
-        const ratio = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
-        const width = Math.max(1, Math.round(image.naturalWidth * ratio));
-        const height = Math.max(1, Math.round(image.naturalHeight * ratio));
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const context = canvas.getContext("2d", { alpha: false });
-        context.fillStyle = "#11120f";
-        context.fillRect(0, 0, width, height);
-        context.drawImage(image, 0, 0, width, height);
-        return canvas.toDataURL("image/webp", quality);
+      const canvasBlob = (canvas, quality) => new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("图片编码失败")), "image/webp", quality);
+      });
+      const loadImage = async (file) => {
+        if (typeof createImageBitmap === "function") {
+          try {
+            const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+            return { source: bitmap, width: bitmap.width, height: bitmap.height, release: () => bitmap.close() };
+          } catch (_) { /* fallback for browser/format compatibility */ }
+        }
+        const url = URL.createObjectURL(file);
+        try {
+          const image = new Image();
+          await new Promise((resolve, reject) => {
+            image.onload = resolve; image.onerror = () => reject(new Error("浏览器无法解码该图片")); image.src = url;
+          });
+          return { source: image, width: image.naturalWidth, height: image.naturalHeight,
+            release: () => { image.removeAttribute("src"); URL.revokeObjectURL(url); } };
+        } catch (error) { URL.revokeObjectURL(url); throw error; }
       };
+      const prepareImage = async (file, { maxEdge, quality, targetBytes, preserveSmall }) => {
+        const decoded = await loadImage(file);
+        const canvas = document.createElement("canvas");
+        try {
+          const longest = Math.max(decoded.width, decoded.height);
+          if (!longest) throw new Error("图片尺寸无效");
+          if (preserveSmall && longest <= maxEdge && file.size <= targetBytes && /^image\/(jpeg|png|webp|avif)$/.test(file.type)) {
+            return await blobDataUrl(file);
+          }
+          const ratio = Math.min(1, maxEdge / longest);
+          canvas.width = Math.max(1, Math.round(decoded.width * ratio));
+          canvas.height = Math.max(1, Math.round(decoded.height * ratio));
+          const context = canvas.getContext("2d", { alpha: true, colorSpace: "srgb" });
+          if (!context) throw new Error("浏览器无法创建图片处理画布");
+          context.imageSmoothingEnabled = true;
+          context.imageSmoothingQuality = "high";
+          context.drawImage(decoded.source, 0, 0, canvas.width, canvas.height);
+          let encoded = await canvasBlob(canvas, quality);
+          // File size is a soft goal, never a rejection threshold. Avoid aggressive quality loss.
+          if (encoded.size > targetBytes && encoded.type === "image/webp") {
+            for (const q of [.90, .87, .84]) {
+              if (q >= quality) continue;
+              const candidate = await canvasBlob(canvas, q);
+              if (candidate.size < encoded.size) encoded = candidate;
+              if (encoded.size <= targetBytes) break;
+            }
+          }
+          if (preserveSmall && longest <= maxEdge && file.size < encoded.size && /^image\/(jpeg|png|webp|avif)$/.test(file.type)) {
+            return await blobDataUrl(file);
+          }
+          return await blobDataUrl(encoded);
+        } finally {
+          decoded.release(); canvas.width = 1; canvas.height = 1;
+        }
+      };
+      const supportedImport = (file) => /^image\/(jpeg|png|webp|avif)$/.test(file.type) || (!file.type && /\.(jpe?g|png|webp|avif)$/i.test(file.name));
 
       fileInput.addEventListener("change", async () => {
         const selectedFiles = Array.from(fileInput.files || []);
-        if (!selectedFiles.length || !activeImageSlot) return;
-
-        if (selectedFiles.some((file) => !/^image\/(jpeg|png|webp|avif)$/.test(file.type))) {
-          showToast("请选择 JPG、PNG、WebP 或 AVIF 图片");
-          return;
-        }
-
-        if (selectedFiles.some((file) => file.size > 20 * 1024 * 1024)) {
-          showToast("单张原图请控制在 20MB 以内");
-          return;
-        }
-
+        if (!selectedFiles.length || !activeImageSlot || imageImportBusy) return;
+        const slot = activeImageSlot;
+        const action = fileAction;
+        const targetImage = slot.querySelector("[data-photo]");
+        const currentGallery = getGallery(targetImage);
+        const isWorkImage = Boolean(slot.closest(".work-card"));
+        const available = action === "add" ? (isWorkImage ? selectedFiles.length : Math.max(0, 12 - currentGallery.length)) : 1;
+        const filesToProcess = selectedFiles.slice(0, available);
+        fileInput.value = "";
+        if (!filesToProcess.length) { showToast("当前图片位置已达到数量上限"); return; }
+        const isHeroImage = slot.dataset.imageSlot === "hero";
+        const options = isWorkImage ? { maxEdge: 3200, quality: .94, targetBytes: 2 * 1024 * 1024, preserveSmall: true }
+          : { maxEdge: isHeroImage ? 3200 : 2400, quality: isHeroImage ? .92 : .89, targetBytes: 2 * 1024 * 1024, preserveSmall: false };
+        imageImportBusy = true;
+        const dataUrls = [], failures = [];
+        const originalButtonText = galleryAddImages.textContent;
+        const originalCoverText = galleryReplaceCover.textContent;
+        const progressButton = action === "cover" ? galleryReplaceCover : galleryAddImages;
         try {
-          const targetImage = activeImageSlot.querySelector("[data-photo]");
-          const currentGallery = getGallery(targetImage);
-          const available = fileAction === "add"
-            ? Math.max(0, 12 - currentGallery.length)
-            : 1;
-          const filesToProcess = selectedFiles.slice(0, available);
-
-          if (!filesToProcess.length) {
-            showToast("每组作品最多可保存 12 张图片");
-            return;
+          for (let i = 0; i < filesToProcess.length; i++) {
+            const file = filesToProcess[i];
+            const progress = `处理图片 ${i + 1}/${filesToProcess.length}`;
+            progressButton.textContent = progress;
+            showToast(progress + " · 自动优化");
+            await new Promise(resolve => setTimeout(resolve, 0));
+            try {
+              if (!supportedImport(file)) throw new Error("不支持此格式");
+              dataUrls.push(await prepareImage(file, options));
+            } catch (error) {
+              failures.push(file.name); console.warn("LEN image import failed", file.name, error);
+            }
           }
-
-          showToast(`正在处理 ${filesToProcess.length} 张图片…`);
-          const dataUrls = [];
-          const isHeroImage = activeImageSlot.dataset.imageSlot === "hero";
-          for (const file of filesToProcess) {
-            dataUrls.push(await compressImage(file, {
-              maxEdge: isHeroImage ? 3200 : 2400,
-              quality: isHeroImage ? .92 : .89
-            }));
-          }
-
-          const nextGallery = fileAction === "cover"
-            ? [dataUrls[0], ...currentGallery.slice(1)]
-            : [...currentGallery, ...dataUrls];
-
-          writeGallery(activeImageSlot, nextGallery.slice(0, 12));
-          updateGalleryManager();
-          showToast(
-            fileAction === "cover"
-              ? "封面已更换，附加组图已保留"
-              : `已添加 ${dataUrls.length} 张组图，记得导出新文件`
-          );
+          if (!slot.isConnected || !editing) { showToast("编辑已关闭或作品组已删除，本次导入未写入"); return; }
+          const latest = getGallery(slot.querySelector("[data-photo]"));
+          if (!dataUrls.length) { showToast("没有成功导入的图片，请检查格式或文件是否损坏"); return; }
+          const nextGallery = action === "cover" ? [dataUrls[0], ...latest.slice(1)] : [...latest, ...dataUrls];
+          writeGallery(slot, isWorkImage ? nextGallery : nextGallery.slice(0, 12));
+          if (activeImageSlot === slot) updateGalleryManager();
+          const success = action === "cover" ? "封面已更换" : `已添加 ${dataUrls.length} 张图片`;
+          showToast(success + (failures.length ? `，${failures.length} 张未能读取` : "，已自动优化，记得导出"));
+          if (failures.length) window.alert("以下图片未能导入，其余成功图片已保留：\n" + failures.join("\n"));
         } catch (error) {
-          showToast("图片处理失败，请换一组图片重试");
+          console.error("LEN image import", error); showToast("图片导入未完成，请重试");
+        } finally {
+          imageImportBusy = false;
+          galleryAddImages.textContent = originalButtonText;
+          galleryReplaceCover.textContent = originalCoverText;
         }
       });
 
@@ -1390,6 +1430,7 @@
           "about-story-lock",
           "about-story-active",
           "works-scroll-engaged",
+          "len-exhibit-immersive",
           "v45-mobile",
           "v45-native-works",
           "v45-mobile-cta-visible",
@@ -1770,6 +1811,7 @@
         }
         if (clonedAutosaveStatus) clonedAutosaveStatus.textContent = "关闭";
 
+        clone.querySelector("#len-living-stage")?.replaceChildren();
         return "<!DOCTYPE html>\n" + clone.outerHTML;
       };
 
@@ -1801,7 +1843,7 @@
       };
 
       function runAutosave() {
-        if (!isLocalFile || !autosaveEnabled || !autosaveDirty) return;
+        if (!isLocalFile || !autosaveEnabled || !autosaveDirty || imageImportBusy) return;
         commitGalleryCopy(true);
         try {
           downloadHtml(autosaveFileName(), "");
@@ -1815,6 +1857,7 @@
 
       exportButton.addEventListener("click", () => {
         if (!isLocalFile) return;
+        if (imageImportBusy) { showToast("图片尚在处理，完成后即可导出"); return; }
         commitGalleryCopy(true);
         setEditing(false);
         downloadHtml("index.html", "新版 index.html 已导出");

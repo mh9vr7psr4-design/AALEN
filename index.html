@@ -2,22 +2,40 @@
 <html lang="zh-CN" class="intro-lock" data-audio-state="paused" style="--v28-vh: 10.120000000000001px; --v28-vw: 20.25px;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="LEN 摄影作品集——呈现高定创作与实例客片，记录主题创意与真实人像。">
+  <meta name="description" content="LEN 摄影作品集——专注光影与情绪，提供南京人像、情侣、婚礼与定制影像服务。">
   <meta name="theme-color" content="#f2eeea">
   <meta name="color-scheme" content="dark light">
   <meta name="format-detection" content="telephone=no">
   <title>LEN 摄影｜专注光影与情绪</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LEN 摄影｜让光替情绪说话">
+  <meta property="og:title" content="LEN 摄影｜在现实之外，遇见另一种自己。">
   <meta property="og:description" content="南京独立摄影师 LEN 的人像、情绪与故事摄影作品集。">
   <meta property="og:image" content="https://alenphot.com/assets/hero.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LEN 摄影｜让光替情绪说话">
+  <meta name="twitter:title" content="LEN 摄影｜在现实之外，遇见另一种自己。">
   <meta name="twitter:description" content="南京独立摄影师 LEN 的人像、情绪与故事摄影作品集。">
   <meta name="twitter:image" content="https://alenphot.com/assets/hero.webp">
-  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <script>
+    // LEN V82: choose once per document; two mobile covers, three desktop covers.
+    (() => {
+      const covers = [
+        {src:'assets/hero.webp', width:1800, height:1010},
+        {src:'assets/hero-laboratory.jpg', width:2048, height:1365},
+        {src:'assets/hero-summer.jpg', width:2048, height:1537}
+      ];
+      const eligibleCovers = matchMedia('(max-width:900px)').matches
+        ? covers.filter(cover => cover.src !== 'assets/hero-summer.jpg')
+        : covers;
+      const cover = eligibleCovers[Math.floor(Math.random() * eligibleCovers.length)];
+      window.LEN_HERO_SELECTION = cover;
+      const preload = document.createElement('link');
+      preload.rel = 'preload'; preload.as = 'image'; preload.href = cover.src;
+      preload.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(preload);
+    })();
+  </script>
   <link rel="stylesheet" href="assets/portfolio.css">
-  <link rel="stylesheet" href="assets/portfolio-collections.css">
+  <link rel="stylesheet" href="assets/living-exhibition.css">
   
   
   
@@ -107,7 +125,7 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
     </div>
     <div class="len-wordmark">LEN</div>
     <div class="len-splash-rule"></div>
-    <div class="len-splash-tagline">以光影，触摸万物</div>
+    <div class="len-splash-tagline">关于美，我想提供另一种可能</div>
     <div class="len-splash-english">LIGHT · EMOTION · FRAME</div>
   </div>
   <div class="len-splash-loading intro__progress" id="intro-progress" role="progressbar" aria-label="作品集加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -227,6 +245,15 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
       <div class="hero__media media has-photo" data-image-slot="hero" data-gallery-count="1" role="button" tabindex="0" aria-label="LEN 摄影首页主视觉，点击进入作品页面">
         <div class="photo-placeholder" hidden=""></div>
         <img data-photo="" alt="LEN 摄影首页主视觉" src="assets/hero.webp" decoding="async" loading="eager" fetchpriority="high" width="1800" height="1010" draggable="false">
+        <script>
+          (() => {
+            const image = document.currentScript.previousElementSibling;
+            const cover = window.LEN_HERO_SELECTION;
+            if (!image || !cover) return;
+            image.width = cover.width; image.height = cover.height;
+            image.src = cover.src;
+          })();
+        </script>
       </div>
       <div class="hero__shade"></div>
       <div class="hero__object-layer" aria-hidden="true">
@@ -244,31 +271,28 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
       <div class="hero__copy">
         <p class="eyebrow" data-edit="">LIGHT · EMOTION · STORY</p>
         <h1 class="hero__statement" style="">
-          <span data-edit="" data-ambient-float="" style="--ambient-delay: 0s;" aria-label="让光，"><span class="wave-letter" data-wave-index="0" aria-hidden="true" style="">让</span><span class="wave-letter" data-wave-index="1" aria-hidden="true" style="">光</span><span class="wave-letter" data-wave-index="2" aria-hidden="true" style="">，</span></span>
-          <span data-edit="" data-ambient-float="" style="--ambient-delay: -1.15s;" aria-label="替情绪说话。"><span class="wave-letter" data-wave-index="0" aria-hidden="true" style="">替</span><span class="wave-letter" data-wave-index="1" aria-hidden="true" style="">情</span><span class="wave-letter" data-wave-index="2" aria-hidden="true" style="">绪</span><span class="wave-letter" data-wave-index="3" aria-hidden="true" style="">说</span><span class="wave-letter" data-wave-index="4" aria-hidden="true" style="">话</span><span class="wave-letter" data-wave-index="5" aria-hidden="true" style="">。</span></span>
+          <span data-edit="" data-ambient-float="" style="--ambient-delay: 0s;" aria-label="在现实之外，"><span class="wave-letter" data-wave-index="0" aria-hidden="true" style="">在</span><span class="wave-letter" data-wave-index="1" aria-hidden="true" style="">现</span><span class="wave-letter" data-wave-index="2" aria-hidden="true" style="">实</span><span class="wave-letter" data-wave-index="3" aria-hidden="true" style="">之</span><span class="wave-letter" data-wave-index="4" aria-hidden="true" style="">外</span><span class="wave-letter" data-wave-index="5" aria-hidden="true" style="">，</span></span>
+          <span data-edit="" data-ambient-float="" style="--ambient-delay: -1.15s;" aria-label="遇见另一种自己。"><span class="wave-letter" data-wave-index="0" aria-hidden="true" style="">遇</span><span class="wave-letter" data-wave-index="1" aria-hidden="true" style="">见</span><span class="wave-letter" data-wave-index="2" aria-hidden="true" style="">另</span><span class="wave-letter" data-wave-index="3" aria-hidden="true" style="">一</span><span class="wave-letter" data-wave-index="4" aria-hidden="true" style="">种</span><span class="wave-letter" data-wave-index="5" aria-hidden="true" style="">自</span><span class="wave-letter" data-wave-index="6" aria-hidden="true" style="">己</span><span class="wave-letter" data-wave-index="7" aria-hidden="true" style="">。</span></span>
         </h1>
-        <p class="hero__intro">
-          <span data-edit="">我是阿兰 LEN，一名独立摄影师。</span><br>
-          <span data-edit="">不只记录好看，更想留下你当时的感受。</span>
-        </p>
       </div>
       <a class="scroll-cue" href="#works">
         <span>SCROLL TO EXPLORE</span><i></i>
       </a>
     <div class="len-motes" aria-hidden="true"><i style="--mote-x: 8%; --mote-y: 12%; --mote-delay: 0s; --mote-duration: 16s;"></i><i style="--mote-x: 27%; --mote-y: 43%; --mote-delay: -1.7s; --mote-duration: 20s;"></i><i style="--mote-x: 46%; --mote-y: 74%; --mote-delay: -3.4s; --mote-duration: 24s;"></i><i style="--mote-x: 65%; --mote-y: 29%; --mote-delay: -5.1s; --mote-duration: 28s;"></i><i style="--mote-x: 84%; --mote-y: 60%; --mote-delay: -6.8s; --mote-duration: 32s;"></i><i style="--mote-x: 17%; --mote-y: 15%; --mote-delay: -8.5s; --mote-duration: 16s;"></i><i style="--mote-x: 36%; --mote-y: 46%; --mote-delay: -10.2s; --mote-duration: 20s;"></i><i style="--mote-x: 55%; --mote-y: 77%; --mote-delay: -11.9s; --mote-duration: 24s;"></i><i style="--mote-x: 74%; --mote-y: 32%; --mote-delay: -13.6s; --mote-duration: 28s;"></i><i style="--mote-x: 93%; --mote-y: 63%; --mote-delay: -15.299999999999999s; --mote-duration: 32s;"></i><i style="--mote-x: 26%; --mote-y: 18%; --mote-delay: -17s; --mote-duration: 16s;"></i><i style="--mote-x: 45%; --mote-y: 49%; --mote-delay: -18.7s; --mote-duration: 20s;"></i></div></section>
 
-    <section class="section works works-exhibit len-ambient-section" id="works"><i class="len-ambient-layer" aria-hidden="true"></i>
+    <section class="section works works-exhibit len-ambient-section" id="works" data-living-exhibition><i class="len-ambient-layer" aria-hidden="true"></i>
       <div class="section-heading works-exhibit__intro" data-reveal="" style="--reveal-delay: 0ms;">
         <div>
-          <p class="eyebrow" data-edit="" data-local-edit-key="general-1">PORTFOLIO · TWO COLLECTIONS</p>
-          <h2 data-edit="" data-local-edit-key="general-2" class="">作品展示</h2>
+          <p class="eyebrow" data-edit="" data-local-edit-key="general-1">DEPTH PARALLAX · SELECTED WORKS</p>
+          <h2 data-edit="" data-local-edit-key="general-2" class="">作品，不止按下快门。</h2>
         </div>
         <p>
-          <span data-edit="" data-local-edit-key="general-3" class="">高定创作与实例客片，按主题完整呈现，</span><br>
-          <span data-edit="" data-local-edit-key="general-4" class="">沿作品序列浏览各组照片；点击画面，进入完整组图。</span>
+          <span data-edit="" data-local-edit-key="general-3" class="">我会更在意光落下来的方式、人物没有防备的一瞬，</span><br>
+          <span data-edit="" data-local-edit-key="general-4" class="">向下滚动，沿二维画面向光影深处穿梭；点击任一作品进入完整故事。</span>
         </p>
       </div>
 
+      <div id="len-living-stage" role="region" aria-label="摄影作品展廊，可点击作品查看组图，横向滑动切换" tabindex="0"></div>
       <div class="works-exhibit__scroll" id="works-exhibit-scroll">
         <div class="works-exhibit__sticky" style="">
           <div class="works-exhibit__scene" aria-hidden="true" style="">
@@ -283,8 +307,8 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
           </div>
           <nav class="works-step-rail" aria-hidden="true"></nav>
           <div class="works-exhibit__hud" aria-live="polite">
-            <span class="">SELECTED PORTFOLIO · 22</span>
-            <b id="works-exhibit-index" class="">01 / 22</b>
+            <span class="">2D PERSPECTIVE PASSAGE · 03</span>
+            <b id="works-exhibit-index" class="">01 / 06</b>
             <strong id="works-exhibit-title" class="">林间薄雾</strong>
             <button class="works-description-toggle" type="button" aria-expanded="false" aria-controls="works-exhibit-note">
               <span>展开作品介绍</span><i aria-hidden="true"></i>
@@ -297,229 +321,175 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
             <em class="">SEMI-AUTO TURN · ENTER THE FRAME</em>
           </div>
           <div class="works-grid">
-        <figure class="work-card" data-work-id="portfolio-01" data-portfolio-category="高定创作" data-exhibit-title="氛围田园" data-exhibit-note="薄纱、草木与旧窗边的暖光，把人物带进安静的田园时刻。轻柔的姿态和层叠叶影交织，让画面像一段慢下来的午后记忆。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-01" data-gallery-count="11" role="button" tabindex="0" aria-label="氛围田园，11 张组图，点击浏览" data-reserved-theme="高定创作">
-            <img data-photo="" alt="氛围田园 摄影作品" src="assets/portfolio/couture/7212d8b096/01.jpg" data-gallery="[&quot;assets/portfolio/couture/7212d8b096/02.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/03.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/04.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/05.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/06.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/07.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/08.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/09.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/10.jpg&quot;,&quot;assets/portfolio/couture/7212d8b096/11.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-1" data-exhibit-title="林间薄雾" data-exhibit-note="我没有让人物去“摆进”树林，而是等枝叶、风和阴影慢慢把她围起来。画面里的轻微遮挡，让情绪比表情先被看见。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;" data-reserved-theme="PORTRAIT · NANJING">
+          <div class="media has-photo has-gallery" data-image-slot="work-1" data-gallery-count="3" role="button" tabindex="0" aria-label="林间薄雾，点击进入3张组图页面" style="">
+            <div class="card-placeholder tone-1" hidden=""><span>PORTRAIT / 01</span></div>
+            <img data-photo="" alt="林间薄雾 摄影作品" src="assets/work-01-cover.webp" data-gallery="[&quot;assets/work-01-02.webp&quot;,&quot;assets/work-01-03.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1350" height="1800" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">氛围田园</h3><p class="work-card__category" data-edit="">高定创作 · 01 / 06</p><p class="work-card__editor-note" data-edit="">薄纱、草木与旧窗边的暖光，把人物带进安静的田园时刻。轻柔的姿态和层叠叶影交织，让画面像一段慢下来的午后记忆。</p></div>
+            <div><h3 data-edit="" data-work-title="">林间薄雾</h3><p data-edit="">PORTRAIT · NANJING</p><p class="work-card__editor-note" data-edit="">我没有让人物去“摆进”树林，而是等枝叶、风和阴影慢慢把她围起来。画面里的轻微遮挡，让情绪比表情先被看见。</p></div>
             <b>01</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-02" data-portfolio-category="高定创作" data-exhibit-title="花语时节" data-exhibit-note="粉色花枝铺开春日背景，人物在枝影间回望、仰首，也与花朵靠近。浅粉与奶白相映，记录一组轻盈明亮、含蓄而柔软的赏花肖像。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-02" data-gallery-count="14" role="button" tabindex="0" aria-label="花语时节，14 张组图，点击浏览" data-reserved-theme="高定创作">
-            <img data-photo="" alt="花语时节 摄影作品" src="assets/portfolio/couture/a538766c55/01.jpg" data-gallery="[&quot;assets/portfolio/couture/a538766c55/02.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/03.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/04.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/05.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/06.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/07.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/08.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/09.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/10.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/11.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/12.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/13.jpg&quot;,&quot;assets/portfolio/couture/a538766c55/14.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-2" data-exhibit-title="静默日系" data-exhibit-note="暖色房间、低下来的视线和桌面上的静物，构成一种不需要解释的停顿。我想把日常里最安静的几秒，拍成能被重新回忆的情绪。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 180ms;" data-reserved-theme="PORTRAIT · CITY">
+          <div class="media has-photo has-gallery" data-image-slot="work-2" data-gallery-count="5" role="button" tabindex="0" aria-label="静默日系，点击进入5张组图页面" style="">
+            <div class="card-placeholder tone-2" hidden=""><span>PORTRAIT / 02</span></div>
+            <img data-photo="" alt="静默日系 摄影作品" src="assets/work-02-cover.webp" data-gallery="[&quot;assets/work-02-02.webp&quot;,&quot;assets/work-02-03.webp&quot;,&quot;assets/gallery-extra-01.webp&quot;,&quot;assets/gallery-extra-02.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1013" height="1800" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">花语时节</h3><p class="work-card__category" data-edit="">高定创作 · 02 / 06</p><p class="work-card__editor-note" data-edit="">粉色花枝铺开春日背景，人物在枝影间回望、仰首，也与花朵靠近。浅粉与奶白相映，记录一组轻盈明亮、含蓄而柔软的赏花肖像。</p></div>
+            <div><h3 data-edit="" data-work-title="">静默日系</h3><p data-edit="">PORTRAIT · CITY</p><p class="work-card__editor-note" data-edit="">暖色房间、低下来的视线和桌面上的静物，构成一种不需要解释的停顿。我想把日常里最安静的几秒，拍成能被重新回忆的情绪。</p></div>
             <b>02</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-03" data-portfolio-category="高定创作" data-exhibit-title="末世新生" data-exhibit-note="昏暗林地与微亮灯光构成故事现场，人物在玻璃、枝叶与夜色之间停留。冷绿阴影衬着局部暖光，像在废墟般的静寂中寻找新的生机。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-03" data-gallery-count="10" role="button" tabindex="0" aria-label="末世新生，10 张组图，点击浏览" data-reserved-theme="高定创作">
-            <img data-photo="" alt="末世新生 摄影作品" src="assets/portfolio/couture/32b8c15f0b/01.jpg" data-gallery="[&quot;assets/portfolio/couture/32b8c15f0b/02.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/03.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/04.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/05.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/06.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/07.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/08.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/09.jpg&quot;,&quot;assets/portfolio/couture/32b8c15f0b/10.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-3" data-exhibit-title="青春与她" data-exhibit-note="这一组没有把青春拍成端正的纪念照，而是让奔跑、裙摆和失去控制的瞬间先发生。光落下来时，人物真正拥有了空间。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="WEDDING · DOCUMENTARY">
+          <div class="media has-photo has-gallery" data-image-slot="work-3" data-gallery-count="7" role="button" tabindex="0" aria-label="青春与她，点击进入7张组图页面" style="">
+            <div class="card-placeholder tone-3" hidden=""><span>WEDDING / 03</span></div>
+            <img data-photo="" alt="青春与她 摄影作品" src="assets/work-03-cover.webp" data-gallery="[&quot;assets/work-03-02.webp&quot;,&quot;assets/work-03-03.webp&quot;,&quot;assets/gallery-extra-03.webp&quot;,&quot;assets/gallery-extra-04.webp&quot;,&quot;assets/gallery-extra-05.webp&quot;,&quot;assets/gallery-extra-06.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1800" height="1125" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">末世新生</h3><p class="work-card__category" data-edit="">高定创作 · 03 / 06</p><p class="work-card__editor-note" data-edit="">昏暗林地与微亮灯光构成故事现场，人物在玻璃、枝叶与夜色之间停留。冷绿阴影衬着局部暖光，像在废墟般的静寂中寻找新的生机。</p></div>
+            <div><h3 data-edit="" data-work-title="">青春与她</h3><p data-edit="">WEDDING · DOCUMENTARY</p><p class="work-card__editor-note" data-edit="">这一组没有把青春拍成端正的纪念照，而是让奔跑、裙摆和失去控制的瞬间先发生。光落下来时，人物真正拥有了空间。</p></div>
             <b>03</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-04" data-portfolio-category="高定创作" data-exhibit-title="少女君主" data-exhibit-note="白衣、金属饰物与深色林景形成对照，人物凝视镜头，姿态克制而坚定。珠饰与柔纱在近景中交错，呈现一位带有仪式感的森林君主。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-04" data-gallery-count="9" role="button" tabindex="0" aria-label="少女君主，9 张组图，点击浏览" data-reserved-theme="高定创作">
-            <img data-photo="" alt="少女君主 摄影作品" src="assets/portfolio/couture/d6826a3726/01.jpg" data-gallery="[&quot;assets/portfolio/couture/d6826a3726/02.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/03.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/04.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/05.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/06.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/07.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/08.jpg&quot;,&quot;assets/portfolio/couture/d6826a3726/09.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-4" data-exhibit-title="光影万千" data-exhibit-note="雨伞隔开了雨，却没有隔开光。我利用半透明材质和近距离的视线，把人物藏进一层柔软的光里，让画面像一段正在被保护的记忆。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="NIGHT · EMOTION">
+          <div class="media has-photo has-gallery" data-image-slot="work-4" data-gallery-count="8" role="button" tabindex="0" aria-label="光影万千，点击进入8张组图页面" style="">
+            <div class="card-placeholder tone-4" hidden=""><span>NIGHT / 04</span></div>
+            <img data-photo="" alt="光影万千 摄影作品" src="assets/work-04-cover.webp" data-gallery="[&quot;assets/work-04-02.webp&quot;,&quot;assets/work-04-03.webp&quot;,&quot;assets/work-04-04.webp&quot;,&quot;assets/gallery-extra-07.webp&quot;,&quot;assets/gallery-extra-08.webp&quot;,&quot;assets/gallery-extra-09.webp&quot;,&quot;assets/gallery-extra-10.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1012" height="1800" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">少女君主</h3><p class="work-card__category" data-edit="">高定创作 · 04 / 06</p><p class="work-card__editor-note" data-edit="">白衣、金属饰物与深色林景形成对照，人物凝视镜头，姿态克制而坚定。珠饰与柔纱在近景中交错，呈现一位带有仪式感的森林君主。</p></div>
+            <div><h3 data-edit="" data-work-title="">光影万千</h3><p data-edit="">NIGHT · EMOTION</p><p class="work-card__editor-note" data-edit="">雨伞隔开了雨，却没有隔开光。我利用半透明材质和近距离的视线，把人物藏进一层柔软的光里，让画面像一段正在被保护的记忆。</p></div>
             <b>04</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-05" data-portfolio-category="高定创作" data-exhibit-title="天使降临" data-exhibit-note="白色羽翼般的裙摆、圆镜与开阔水岸相遇，人物在晴空和草坡间舒展。蓝天、水面与轻纱留出大片呼吸感，像一次明亮安静的降临。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-05" data-gallery-count="10" role="button" tabindex="0" aria-label="天使降临，10 张组图，点击浏览" data-reserved-theme="高定创作">
-            <img data-photo="" alt="天使降临 摄影作品" src="assets/portfolio/couture/30578b5e6f/01.jpg" data-gallery="[&quot;assets/portfolio/couture/30578b5e6f/02.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/03.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/04.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/05.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/06.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/07.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/08.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/09.jpg&quot;,&quot;assets/portfolio/couture/30578b5e6f/10.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-5" data-exhibit-title="雨停以前" data-exhibit-note="玻璃、水汽与反射故意让画面不那么清楚。比起描摹一个人的轮廓，我更想留下她在雨后、在光线里被看见的感觉。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="COUPLE · STORY">
+          <div class="media has-photo has-gallery" data-image-slot="work-5" data-gallery-count="5" role="button" tabindex="0" aria-label="雨停以前，点击进入5张组图页面" style="">
+            <div class="card-placeholder tone-5" hidden=""><span>COUPLE / 05</span></div>
+            <img data-photo="" alt="雨停以前 摄影作品" src="assets/work-05-cover.webp" data-gallery="[&quot;assets/work-05-02.webp&quot;,&quot;assets/work-05-03.webp&quot;,&quot;assets/work-05-04.webp&quot;,&quot;assets/gallery-extra-11.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1351" height="1800" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">天使降临</h3><p class="work-card__category" data-edit="">高定创作 · 05 / 06</p><p class="work-card__editor-note" data-edit="">白色羽翼般的裙摆、圆镜与开阔水岸相遇，人物在晴空和草坡间舒展。蓝天、水面与轻纱留出大片呼吸感，像一次明亮安静的降临。</p></div>
+            <div><h3 data-edit="" data-work-title="">雨停以前</h3><p data-edit="">COUPLE · STORY</p><p class="work-card__editor-note" data-edit="">玻璃、水汽与反射故意让画面不那么清楚。比起描摹一个人的轮廓，我更想留下她在雨后、在光线里被看见的感觉。</p></div>
             <b>05</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-06" data-portfolio-category="高定创作" data-exhibit-title="网络病毒" data-exhibit-note="绿色屏幕、旧设备与深色空间搭出电子废墟，人物以鲜明姿态穿过光影。荧绿高光和暗部形成强烈反差，构成带有未来感的末世角色影像。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-06" data-gallery-count="11" role="button" tabindex="0" aria-label="网络病毒，11 张组图，点击浏览" data-reserved-theme="高定创作">
-            <img data-photo="" alt="网络病毒 摄影作品" src="assets/portfolio/couture/e97f733315/01.jpg" data-gallery="[&quot;assets/portfolio/couture/e97f733315/02.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/03.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/04.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/05.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/06.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/07.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/08.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/09.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/10.jpg&quot;,&quot;assets/portfolio/couture/e97f733315/11.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-6" data-exhibit-title="生命留白" data-exhibit-note="把人物放到很大的天空和留白里。画面不是要证明孤独，而是想让呼吸、风和向前跑的方向，都有足够的空间发生。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="STUDIO · PORTRAIT">
+          <div class="media has-photo has-gallery" data-image-slot="work-6" data-gallery-count="3" role="button" tabindex="0" aria-label="生命留白，点击进入3张组图页面" style="">
+            <div class="card-placeholder tone-6" hidden=""><span>STUDIO / 06</span></div>
+            <img data-photo="" alt="生命留白 摄影作品" src="assets/work-06-cover.webp" data-gallery="[&quot;assets/work-06-02.webp&quot;,&quot;assets/gallery-extra-12.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1350" height="1800" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">网络病毒</h3><p class="work-card__category" data-edit="">高定创作 · 06 / 06</p><p class="work-card__editor-note" data-edit="">绿色屏幕、旧设备与深色空间搭出电子废墟，人物以鲜明姿态穿过光影。荧绿高光和暗部形成强烈反差，构成带有未来感的末世角色影像。</p></div>
+            <div><h3 data-edit="" data-work-title="">生命留白</h3><p data-edit="">STUDIO · PORTRAIT</p><p class="work-card__editor-note" data-edit="">把人物放到很大的天空和留白里。画面不是要证明孤独，而是想让呼吸、风和向前跑的方向，都有足够的空间发生。</p></div>
             <b>06</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-07" data-portfolio-category="实例客片" data-exhibit-title="毕业校园" data-exhibit-note="教室、走廊与操场留下毕业季的日常片段，同学们在交谈、奔跑和镜头前笑闹。自然窗光与轻松动作串起校园回忆，让告别显得明亮而亲近。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-07" data-gallery-count="17" role="button" tabindex="0" aria-label="毕业校园，17 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="毕业校园 摄影作品" src="assets/portfolio/client/8b305bb362/01.jpg" data-gallery="[&quot;assets/portfolio/client/8b305bb362/02.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/03.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/04.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/05.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/06.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/07.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/08.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/09.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/10.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/11.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/12.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/13.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/14.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/15.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/16.jpg&quot;,&quot;assets/portfolio/client/8b305bb362/17.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card work-card--empty" data-work-id="work-7" data-empty-slot="true" data-reserved-group="7" data-reserved-theme="cos洛丽塔" data-exhibit-title="绮夜幻装" data-exhibit-note="在这里填写本组作品说明。" data-reveal="" style="--reveal-delay: 270ms;">
+          <div class="media" data-image-slot="work-7" data-gallery-count="0">
+            <div class="card-placeholder"></div>
+            <img data-photo="" alt="绮夜幻装 摄影作品" hidden="" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
           </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">毕业校园</h3><p class="work-card__category" data-edit="">实例客片 · 01 / 16</p><p class="work-card__editor-note" data-edit="">教室、走廊与操场留下毕业季的日常片段，同学们在交谈、奔跑和镜头前笑闹。自然窗光与轻松动作串起校园回忆，让告别显得明亮而亲近。</p></div>
-            <b>07</b>
-          </figcaption>
+          <figcaption><div><h3 data-edit="" data-work-title="">绮夜幻装</h3><p data-edit="">cos洛丽塔</p></div><b>07</b></figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-08" data-portfolio-category="实例客片" data-exhibit-title="仿古徐来" data-exhibit-note="竹影、古建筑与层叠的传统服饰铺陈出清雅场景，人物从回眸到静坐，动作舒缓。柔和绿意衬着衣料纹样，呈现一段像微风拂过的古风肖像。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-08" data-gallery-count="10" role="button" tabindex="0" aria-label="仿古徐来，10 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="仿古徐来 摄影作品" src="assets/portfolio/client/b4d72e5c53/01.jpg" data-gallery="[&quot;assets/portfolio/client/b4d72e5c53/02.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/03.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/04.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/05.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/06.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/07.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/08.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/09.jpg&quot;,&quot;assets/portfolio/client/b4d72e5c53/10.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card work-card--empty" data-work-id="work-8" data-empty-slot="true" data-reserved-group="8" data-reserved-theme="植物系少女" data-exhibit-title="林间少女" data-exhibit-note="在这里填写本组作品说明。" data-reveal="" style="--reveal-delay: 270ms;">
+          <div class="media" data-image-slot="work-8" data-gallery-count="0">
+            <div class="card-placeholder"></div>
+            <img data-photo="" alt="林间少女 摄影作品" hidden="" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
           </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">仿古徐来</h3><p class="work-card__category" data-edit="">实例客片 · 02 / 16</p><p class="work-card__editor-note" data-edit="">竹影、古建筑与层叠的传统服饰铺陈出清雅场景，人物从回眸到静坐，动作舒缓。柔和绿意衬着衣料纹样，呈现一段像微风拂过的古风肖像。</p></div>
-            <b>08</b>
-          </figcaption>
+          <figcaption><div><h3 data-edit="" data-work-title="">林间少女</h3><p data-edit="">植物系少女</p></div><b>08</b></figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-09" data-portfolio-category="实例客片" data-exhibit-title="古堡外景" data-exhibit-note="骑马、制服与石砌建筑组成开阔的古堡外景，人物在马背与庭院间切换。晴日光线带出故事感，也保留了人与坐骑相处的自然瞬间。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-09" data-gallery-count="9" role="button" tabindex="0" aria-label="古堡外景，9 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="古堡外景 摄影作品" src="assets/portfolio/client/1f8a175138/01.jpg" data-gallery="[&quot;assets/portfolio/client/1f8a175138/02.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/03.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/04.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/05.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/06.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/07.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/08.jpg&quot;,&quot;assets/portfolio/client/1f8a175138/09.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card work-card--empty" data-work-id="work-9" data-empty-slot="true" data-reserved-group="9" data-reserved-theme="中式古风" data-exhibit-title="云岫青衣" data-exhibit-note="在这里填写本组作品说明。" data-reveal="" style="--reveal-delay: 270ms;">
+          <div class="media" data-image-slot="work-9" data-gallery-count="0">
+            <div class="card-placeholder"></div>
+            <img data-photo="" alt="云岫青衣 摄影作品" hidden="" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
           </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">古堡外景</h3><p class="work-card__category" data-edit="">实例客片 · 03 / 16</p><p class="work-card__editor-note" data-edit="">骑马、制服与石砌建筑组成开阔的古堡外景，人物在马背与庭院间切换。晴日光线带出故事感，也保留了人与坐骑相处的自然瞬间。</p></div>
-            <b>09</b>
-          </figcaption>
+          <figcaption><div><h3 data-edit="" data-work-title="">云岫青衣</h3><p data-edit="">中式古风</p></div><b>09</b></figcaption>
         </figure>
-
-        <figure class="work-card" data-work-id="portfolio-10" data-portfolio-category="实例客片" data-exhibit-title="角色扮演" data-exhibit-note="从红发制服角色到持剑造型，场景在街巷、墙面与室内之间变化。鲜明服装与动作还原角色气质，镜头也留下行走、停顿和凝视中的人物感。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-10" data-gallery-count="13" role="button" tabindex="0" aria-label="角色扮演，13 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="角色扮演 摄影作品" src="assets/portfolio/client/9e796dc028/01.jpg" data-gallery="[&quot;assets/portfolio/client/9e796dc028/02.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/03.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/04.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/05.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/06.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/07.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/08.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/09.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/10.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/11.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/12.jpg&quot;,&quot;assets/portfolio/client/9e796dc028/13.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-10" data-exhibit-title="少女暴君" data-exhibit-note="珍珠、银甲与森林中的微光，构成一场关于神性与力量的幻想。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="THE YOUNG TYRANT">
+          <div class="media has-photo has-gallery" data-image-slot="work-10" data-gallery-count="9" role="button" tabindex="0" aria-label="少女暴君，点击进入9张组图页面" style="">
+            <div class="card-placeholder tone-4" hidden=""><span>PORTRAIT / 10</span></div>
+            <img data-photo="" alt="少女暴君 摄影作品" src="assets/work-10-01.jpg" data-gallery="[&quot;assets/work-10-02.jpg&quot;,&quot;assets/work-10-03.jpg&quot;,&quot;assets/work-10-04.jpg&quot;,&quot;assets/work-10-05.jpg&quot;,&quot;assets/work-10-06.jpg&quot;,&quot;assets/work-10-07.jpg&quot;,&quot;assets/work-10-08.jpg&quot;,&quot;assets/work-10-09.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1537" height="2048" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">角色扮演</h3><p class="work-card__category" data-edit="">实例客片 · 04 / 16</p><p class="work-card__editor-note" data-edit="">从红发制服角色到持剑造型，场景在街巷、墙面与室内之间变化。鲜明服装与动作还原角色气质，镜头也留下行走、停顿和凝视中的人物感。</p></div>
+            <div><h3 data-edit="" data-work-title="">少女暴君</h3><p data-edit="">THE YOUNG TYRANT</p><p class="work-card__editor-note" data-edit="">珍珠、银甲与森林中的微光，构成一场关于神性与力量的幻想。</p></div>
             <b>10</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-11" data-portfolio-category="实例客片" data-exhibit-title="洛丽塔可" data-exhibit-note="蕾丝裙装、茶杯与复古室内道具构成甜美茶会，人物在书架、画框与暖灯之间舒展姿态。奶油色与金棕色交映，带出精致又俏皮的洛丽塔气息。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-11" data-gallery-count="12" role="button" tabindex="0" aria-label="洛丽塔可，12 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="洛丽塔可 摄影作品" src="assets/portfolio/client/da953a782b/01.jpg" data-gallery="[&quot;assets/portfolio/client/da953a782b/02.jpg&quot;,&quot;assets/portfolio/client/da953a782b/03.jpg&quot;,&quot;assets/portfolio/client/da953a782b/04.jpg&quot;,&quot;assets/portfolio/client/da953a782b/05.jpg&quot;,&quot;assets/portfolio/client/da953a782b/06.jpg&quot;,&quot;assets/portfolio/client/da953a782b/07.jpg&quot;,&quot;assets/portfolio/client/da953a782b/08.jpg&quot;,&quot;assets/portfolio/client/da953a782b/09.jpg&quot;,&quot;assets/portfolio/client/da953a782b/10.jpg&quot;,&quot;assets/portfolio/client/da953a782b/11.jpg&quot;,&quot;assets/portfolio/client/da953a782b/12.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-11" data-exhibit-title="白日梦" data-exhibit-note="风穿过白色羽翼，天空、水面与镜中的倒影，让现实暂时失去边界。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="DAYDREAM">
+          <div class="media has-photo has-gallery" data-image-slot="work-11" data-gallery-count="5" role="button" tabindex="0" aria-label="白日梦，点击进入5张组图页面" style="">
+            <div class="card-placeholder tone-5" hidden=""><span>PORTRAIT / 11</span></div>
+            <img data-photo="" alt="白日梦 摄影作品" src="assets/work-11-06.jpg" data-gallery="[&quot;assets/work-11-02.jpg&quot;,&quot;assets/work-11-03.jpg&quot;,&quot;assets/work-11-04.jpg&quot;,&quot;assets/work-11-05.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="2048" height="1537" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">洛丽塔可</h3><p class="work-card__category" data-edit="">实例客片 · 05 / 16</p><p class="work-card__editor-note" data-edit="">蕾丝裙装、茶杯与复古室内道具构成甜美茶会，人物在书架、画框与暖灯之间舒展姿态。奶油色与金棕色交映，带出精致又俏皮的洛丽塔气息。</p></div>
+            <div><h3 data-edit="" data-work-title="">白日梦</h3><p data-edit="">DAYDREAM</p><p class="work-card__editor-note" data-edit="">风穿过白色羽翼，天空、水面与镜中的倒影，让现实暂时失去边界。</p></div>
             <b>11</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-12" data-portfolio-category="实例客片" data-exhibit-title="青空少女" data-exhibit-note="蓝天、操场和青春制服记录两位女孩的校园时光，奔跑、挥手与并肩合影交替出现。明亮自然光和轻快动作保留相处时的活力，像一页夏日纪念册。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-12" data-gallery-count="11" role="button" tabindex="0" aria-label="青空少女，11 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="青空少女 摄影作品" src="assets/portfolio/client/9f6bae66af/01.jpg" data-gallery="[&quot;assets/portfolio/client/9f6bae66af/02.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/03.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/04.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/05.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/06.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/07.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/08.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/09.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/10.jpg&quot;,&quot;assets/portfolio/client/9f6bae66af/11.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-12" data-exhibit-title="末世新生" data-exhibit-note="从失联的电子设备到重新生长的森林，光穿过废墟，让生命在沉寂中再次苏醒。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="REBIRTH AFTER THE END">
+          <div class="media has-photo has-gallery" data-image-slot="work-12" data-gallery-count="13" role="button" tabindex="0" aria-label="末世新生，点击进入13张组图页面" style="">
+            <div class="card-placeholder tone-6" hidden=""><span>PORTRAIT / 12</span></div>
+            <img data-photo="" alt="末世新生 摄影作品" src="assets/work-12-01.webp" data-gallery="[&quot;assets/work-12-02.jpg&quot;,&quot;assets/work-12-03.jpg&quot;,&quot;assets/work-12-04.jpg&quot;,&quot;assets/work-12-05.jpg&quot;,&quot;assets/work-12-06.jpg&quot;,&quot;assets/work-12-07.jpg&quot;,&quot;assets/work-12-08.jpg&quot;,&quot;assets/work-12-09.jpg&quot;,&quot;assets/work-12-10.jpg&quot;,&quot;assets/work-12-11.jpg&quot;,&quot;assets/work-12-12.jpg&quot;,&quot;assets/work-12-13.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1537" height="2048" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">青空少女</h3><p class="work-card__category" data-edit="">实例客片 · 06 / 16</p><p class="work-card__editor-note" data-edit="">蓝天、操场和青春制服记录两位女孩的校园时光，奔跑、挥手与并肩合影交替出现。明亮自然光和轻快动作保留相处时的活力，像一页夏日纪念册。</p></div>
+            <div><h3 data-edit="" data-work-title="">末世新生</h3><p data-edit="">REBIRTH AFTER THE END</p><p class="work-card__editor-note" data-edit="">从失联的电子设备到重新生长的森林，光穿过废墟，让生命在沉寂中再次苏醒。</p></div>
             <b>12</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-13" data-portfolio-category="实例客片" data-exhibit-title="轻咖物语" data-exhibit-note="咖啡馆的窗光、木桌与一杯饮品，串起轻松自在的日常肖像。人物时而倚桌微笑，时而望向窗外，暖色室内与自然神情相映，像一段午后小憩。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-13" data-gallery-count="15" role="button" tabindex="0" aria-label="轻咖物语，15 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="轻咖物语 摄影作品" src="assets/portfolio/client/453d15c195/01.jpg" data-gallery="[&quot;assets/portfolio/client/453d15c195/02.jpg&quot;,&quot;assets/portfolio/client/453d15c195/03.jpg&quot;,&quot;assets/portfolio/client/453d15c195/04.jpg&quot;,&quot;assets/portfolio/client/453d15c195/05.jpg&quot;,&quot;assets/portfolio/client/453d15c195/06.jpg&quot;,&quot;assets/portfolio/client/453d15c195/07.jpg&quot;,&quot;assets/portfolio/client/453d15c195/08.jpg&quot;,&quot;assets/portfolio/client/453d15c195/09.jpg&quot;,&quot;assets/portfolio/client/453d15c195/10.jpg&quot;,&quot;assets/portfolio/client/453d15c195/11.jpg&quot;,&quot;assets/portfolio/client/453d15c195/12.jpg&quot;,&quot;assets/portfolio/client/453d15c195/13.jpg&quot;,&quot;assets/portfolio/client/453d15c195/14.jpg&quot;,&quot;assets/portfolio/client/453d15c195/15.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-13" data-exhibit-title="反抗新娘" data-exhibit-note="白纱、红底与夜色彼此对抗，城市的灯光、倒影与冷色空间交织成一段关于反抗与自我夺回的超现实叙事。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="THE UNBOUND BRIDE">
+          <div class="media has-photo has-gallery" data-image-slot="work-13" data-gallery-count="10" role="button" tabindex="0" aria-label="反抗新娘，点击进入10张组图页面" style="">
+            <div class="card-placeholder tone-1" hidden=""><span>PORTRAIT / 13</span></div>
+            <img data-photo="" alt="反抗新娘 摄影作品" src="assets/work-13-01.jpg" data-gallery="[&quot;assets/work-13-02.jpg&quot;,&quot;assets/work-13-03.jpg&quot;,&quot;assets/work-13-04.jpg&quot;,&quot;assets/work-13-05.jpg&quot;,&quot;assets/work-13-06.jpg&quot;,&quot;assets/work-13-07.jpg&quot;,&quot;assets/work-13-08.jpg&quot;,&quot;assets/work-13-09.jpg&quot;,&quot;assets/work-13-10.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1534" height="2048" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">轻咖物语</h3><p class="work-card__category" data-edit="">实例客片 · 07 / 16</p><p class="work-card__editor-note" data-edit="">咖啡馆的窗光、木桌与一杯饮品，串起轻松自在的日常肖像。人物时而倚桌微笑，时而望向窗外，暖色室内与自然神情相映，像一段午后小憩。</p></div>
+            <div><h3 data-edit="" data-work-title="">反抗新娘</h3><p data-edit="">REBEL BRIDE</p><p class="work-card__editor-note" data-edit="">白纱、红底与夜色彼此对抗，城市的灯光、倒影与冷色空间交织成一段关于反抗与自我夺回的超现实叙事。</p></div>
             <b>13</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-14" data-portfolio-category="实例客片" data-exhibit-title="日常田园" data-exhibit-note="窗台、庭院与绿植围绕人物展开，白色衣裙在室内外光线中显得轻盈。她手持小物、倚窗或漫步其间，画面记录安静自然的田园日常。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-14" data-gallery-count="14" role="button" tabindex="0" aria-label="日常田园，14 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="日常田园 摄影作品" src="assets/portfolio/client/e5e48d88a7/01.jpg" data-gallery="[&quot;assets/portfolio/client/e5e48d88a7/02.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/03.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/04.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/05.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/06.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/07.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/08.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/09.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/10.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/11.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/12.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/13.jpg&quot;,&quot;assets/portfolio/client/e5e48d88a7/14.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-14" data-exhibit-title="晴光来信" data-exhibit-note="窗边的暖光、草帽与柠檬，记录一个明亮而安静的午后。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="LETTERS IN SUNLIGHT">
+          <div class="media has-photo has-gallery" data-image-slot="work-14" data-gallery-count="3" role="button" tabindex="0" aria-label="晴光来信，点击进入3张组图页面" style="">
+            <div class="card-placeholder tone-2" hidden=""><span>PORTRAIT / 14</span></div>
+            <img data-photo="" alt="晴光来信 摄影作品" src="assets/work-14-01.jpg" data-gallery="[&quot;assets/work-14-02.jpg&quot;,&quot;assets/work-14-03.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="2048" height="1537" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">日常田园</h3><p class="work-card__category" data-edit="">实例客片 · 08 / 16</p><p class="work-card__editor-note" data-edit="">窗台、庭院与绿植围绕人物展开，白色衣裙在室内外光线中显得轻盈。她手持小物、倚窗或漫步其间，画面记录安静自然的田园日常。</p></div>
+            <div><h3 data-edit="" data-work-title="">晴光来信</h3><p data-edit="">LETTERS IN SUNLIGHT</p><p class="work-card__editor-note" data-edit="">窗边的暖光、草帽与柠檬，记录一个明亮而安静的午后。</p></div>
             <b>14</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-15" data-portfolio-category="实例客片" data-exhibit-title="日系氛围" data-exhibit-note="红棕发色、透明小物与柔暖室内光影，构成亲近日常。人物在近景和半身之间切换，笑意与细节并置，画面明快轻松，也保留一点俏皮。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-15" data-gallery-count="9" role="button" tabindex="0" aria-label="日系氛围，9 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="日系氛围 摄影作品" src="assets/portfolio/client/d0fb7d7fd9/01.jpg" data-gallery="[&quot;assets/portfolio/client/d0fb7d7fd9/02.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/03.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/04.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/05.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/06.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/07.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/08.jpg&quot;,&quot;assets/portfolio/client/d0fb7d7fd9/09.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-15" data-exhibit-title="日常有光" data-exhibit-note="从杯盏、植物与窗边的光出发，寻找日常生活中值得停留的瞬间。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="LIGHT IN THE ORDINARY">
+          <div class="media has-photo has-gallery" data-image-slot="work-15" data-gallery-count="3" role="button" tabindex="0" aria-label="日常有光，点击进入3张组图页面" style="">
+            <div class="card-placeholder tone-3" hidden=""><span>PORTRAIT / 15</span></div>
+            <img data-photo="" alt="日常有光 摄影作品" src="assets/work-15-01.webp" data-gallery="[&quot;assets/work-15-02.jpg&quot;,&quot;assets/work-15-03.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="2048" height="1536" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">日系氛围</h3><p class="work-card__category" data-edit="">实例客片 · 09 / 16</p><p class="work-card__editor-note" data-edit="">红棕发色、透明小物与柔暖室内光影，构成亲近日常。人物在近景和半身之间切换，笑意与细节并置，画面明快轻松，也保留一点俏皮。</p></div>
+            <div><h3 data-edit="" data-work-title="">日常有光</h3><p data-edit="">LIGHT IN THE ORDINARY</p><p class="work-card__editor-note" data-edit="">从杯盏、植物与窗边的光出发，寻找日常生活中值得停留的瞬间。</p></div>
             <b>15</b>
           </figcaption>
         </figure>
 
-        <figure class="work-card" data-work-id="portfolio-16" data-portfolio-category="实例客片" data-exhibit-title="夏天与她" data-exhibit-note="从泳池边的水纹到海岸旁的白裙身影，水光与夏日阳光贯穿整组画面。人物在安静凝望与轻快步伐间转换，蓝白色调写下清凉柔软的夏日记忆。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-16" data-gallery-count="12" role="button" tabindex="0" aria-label="夏天与她，12 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="夏天与她 摄影作品" src="assets/portfolio/client/00d258e771/01.jpg" data-gallery="[&quot;assets/portfolio/client/00d258e771/02.jpg&quot;,&quot;assets/portfolio/client/00d258e771/03.jpg&quot;,&quot;assets/portfolio/client/00d258e771/04.jpg&quot;,&quot;assets/portfolio/client/00d258e771/05.jpg&quot;,&quot;assets/portfolio/client/00d258e771/06.jpg&quot;,&quot;assets/portfolio/client/00d258e771/07.jpg&quot;,&quot;assets/portfolio/client/00d258e771/08.jpg&quot;,&quot;assets/portfolio/client/00d258e771/09.jpg&quot;,&quot;assets/portfolio/client/00d258e771/10.jpg&quot;,&quot;assets/portfolio/client/00d258e771/11.jpg&quot;,&quot;assets/portfolio/client/00d258e771/12.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
+        <figure class="work-card" data-work-id="work-16" data-exhibit-title="春日片刻" data-exhibit-note="风、花与轻盈的衣角，将青春的自在留在光里。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 270ms;" data-reserved-theme="SPRING MOMENTS">
+          <div class="media has-photo has-gallery" data-image-slot="work-16" data-gallery-count="9" role="button" tabindex="0" aria-label="春日片刻，点击进入9张组图页面" style="">
+            <div class="card-placeholder tone-4" hidden=""><span>PORTRAIT / 16</span></div>
+            <img data-photo="" alt="春日片刻 摄影作品" src="assets/work-16-01.jpg" data-gallery="[&quot;assets/work-16-02.jpg&quot;,&quot;assets/work-16-03.jpg&quot;,&quot;assets/work-16-04.jpg&quot;,&quot;assets/work-16-05.jpg&quot;,&quot;assets/work-16-06.jpg&quot;,&quot;assets/work-16-07.jpg&quot;,&quot;assets/work-16-08.jpg&quot;,&quot;assets/work-16-09.webp&quot;]" decoding="async" loading="lazy" fetchpriority="low" width="1152" height="2048" draggable="false" style="">
           </div>
           <figcaption>
-            <div><h3 data-edit="" data-work-title="">夏天与她</h3><p class="work-card__category" data-edit="">实例客片 · 10 / 16</p><p class="work-card__editor-note" data-edit="">从泳池边的水纹到海岸旁的白裙身影，水光与夏日阳光贯穿整组画面。人物在安静凝望与轻快步伐间转换，蓝白色调写下清凉柔软的夏日记忆。</p></div>
+            <div><h3 data-edit="" data-work-title="">春日片刻</h3><p data-edit="">SPRING MOMENTS</p><p class="work-card__editor-note" data-edit="">风、花与轻盈的衣角，将青春的自在留在光里。</p></div>
             <b>16</b>
-          </figcaption>
-        </figure>
-
-        <figure class="work-card" data-work-id="portfolio-17" data-portfolio-category="实例客片" data-exhibit-title="闲暇时光" data-exhibit-note="床边、书桌与窗前光线记录放松的居家时光，人物翻看书页、倚靠休息，也与镜头安静相望。低饱和暖色和生活物件，让情绪自在舒缓。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-17" data-gallery-count="11" role="button" tabindex="0" aria-label="闲暇时光，11 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="闲暇时光 摄影作品" src="assets/portfolio/client/511134c87e/01.jpg" data-gallery="[&quot;assets/portfolio/client/511134c87e/02.jpg&quot;,&quot;assets/portfolio/client/511134c87e/03.jpg&quot;,&quot;assets/portfolio/client/511134c87e/04.jpg&quot;,&quot;assets/portfolio/client/511134c87e/05.jpg&quot;,&quot;assets/portfolio/client/511134c87e/06.jpg&quot;,&quot;assets/portfolio/client/511134c87e/07.jpg&quot;,&quot;assets/portfolio/client/511134c87e/08.jpg&quot;,&quot;assets/portfolio/client/511134c87e/09.jpg&quot;,&quot;assets/portfolio/client/511134c87e/10.jpg&quot;,&quot;assets/portfolio/client/511134c87e/11.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
-          </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">闲暇时光</h3><p class="work-card__category" data-edit="">实例客片 · 11 / 16</p><p class="work-card__editor-note" data-edit="">床边、书桌与窗前光线记录放松的居家时光，人物翻看书页、倚靠休息，也与镜头安静相望。低饱和暖色和生活物件，让情绪自在舒缓。</p></div>
-            <b>17</b>
-          </figcaption>
-        </figure>
-
-        <figure class="work-card" data-work-id="portfolio-18" data-portfolio-category="实例客片" data-exhibit-title="小韩田园" data-exhibit-note="纱帘、藤编、花朵与窗边暖光形成柔和背景，人物在桌边休息、回望或倚靠。浅色衣裙与自然绿意相衬，呈现慵懒温柔的田园午后。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-18" data-gallery-count="13" role="button" tabindex="0" aria-label="小韩田园，13 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="小韩田园 摄影作品" src="assets/portfolio/client/d88219d86c/01.jpg" data-gallery="[&quot;assets/portfolio/client/d88219d86c/02.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/03.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/04.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/05.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/06.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/07.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/08.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/09.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/10.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/11.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/12.jpg&quot;,&quot;assets/portfolio/client/d88219d86c/13.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
-          </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">小韩田园</h3><p class="work-card__category" data-edit="">实例客片 · 12 / 16</p><p class="work-card__editor-note" data-edit="">纱帘、藤编、花朵与窗边暖光形成柔和背景，人物在桌边休息、回望或倚靠。浅色衣裙与自然绿意相衬，呈现慵懒温柔的田园午后。</p></div>
-            <b>18</b>
-          </figcaption>
-        </figure>
-
-        <figure class="work-card" data-work-id="portfolio-19" data-portfolio-category="实例客片" data-exhibit-title="颐和雨声" data-exhibit-note="园林长椅、石墙与葱郁树影带来静谧庭院气息，人物手持小物穿行其间。柔和绿意和克制姿态，让画面像雨后散步，留住安静从容的片刻。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-19" data-gallery-count="10" role="button" tabindex="0" aria-label="颐和雨声，10 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="颐和雨声 摄影作品" src="assets/portfolio/client/e7f82029ae/01.jpg" data-gallery="[&quot;assets/portfolio/client/e7f82029ae/02.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/03.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/04.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/05.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/06.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/07.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/08.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/09.jpg&quot;,&quot;assets/portfolio/client/e7f82029ae/10.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
-          </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">颐和雨声</h3><p class="work-card__category" data-edit="">实例客片 · 13 / 16</p><p class="work-card__editor-note" data-edit="">园林长椅、石墙与葱郁树影带来静谧庭院气息，人物手持小物穿行其间。柔和绿意和克制姿态，让画面像雨后散步，留住安静从容的片刻。</p></div>
-            <b>19</b>
-          </figcaption>
-        </figure>
-
-        <figure class="work-card" data-work-id="portfolio-20" data-portfolio-category="实例客片" data-exhibit-title="忧郁雨天" data-exhibit-note="潮湿玻璃、雨后绿意与朦胧倒影层层叠开，人物隔着水汽凝望或低头停留。冷静灰绿与柔软自然光相衬，写下一段安静含蓄的雨日情绪。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-20" data-gallery-count="8" role="button" tabindex="0" aria-label="忧郁雨天，8 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="忧郁雨天 摄影作品" src="assets/portfolio/client/43fc425e24/01.jpg" data-gallery="[&quot;assets/portfolio/client/43fc425e24/02.jpg&quot;,&quot;assets/portfolio/client/43fc425e24/03.jpg&quot;,&quot;assets/portfolio/client/43fc425e24/04.jpg&quot;,&quot;assets/portfolio/client/43fc425e24/05.jpg&quot;,&quot;assets/portfolio/client/43fc425e24/06.jpg&quot;,&quot;assets/portfolio/client/43fc425e24/07.jpg&quot;,&quot;assets/portfolio/client/43fc425e24/08.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
-          </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">忧郁雨天</h3><p class="work-card__category" data-edit="">实例客片 · 14 / 16</p><p class="work-card__editor-note" data-edit="">潮湿玻璃、雨后绿意与朦胧倒影层层叠开，人物隔着水汽凝望或低头停留。冷静灰绿与柔软自然光相衬，写下一段安静含蓄的雨日情绪。</p></div>
-            <b>20</b>
-          </figcaption>
-        </figure>
-
-        <figure class="work-card" data-work-id="portfolio-21" data-portfolio-category="实例客片" data-exhibit-title="宅家故事" data-exhibit-note="从床边、窗前到房间小物之间，人物以微笑、凝视和手中玻璃罐串起居家片段。柔和晨光与生活细节让画面亲近自然，像一段不急着结束的宅家故事。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-21" data-gallery-count="11" role="button" tabindex="0" aria-label="宅家故事，11 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="宅家故事 摄影作品" src="assets/portfolio/client/12bfef44a0/01.jpg" data-gallery="[&quot;assets/portfolio/client/12bfef44a0/02.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/03.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/04.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/05.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/06.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/07.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/08.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/09.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/10.jpg&quot;,&quot;assets/portfolio/client/12bfef44a0/11.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
-          </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">宅家故事</h3><p class="work-card__category" data-edit="">实例客片 · 15 / 16</p><p class="work-card__editor-note" data-edit="">从床边、窗前到房间小物之间，人物以微笑、凝视和手中玻璃罐串起居家片段。柔和晨光与生活细节让画面亲近自然，像一段不急着结束的宅家故事。</p></div>
-            <b>21</b>
-          </figcaption>
-        </figure>
-
-        <figure class="work-card" data-work-id="portfolio-22" data-portfolio-category="实例客片" data-exhibit-title="植物与森" data-exhibit-note="林间高枝、草木与飘动的浅色裙摆，把人物安放在层叠绿意中。她或倚树阅读，或在林下舒展身体，自然光带出轻盈自由的森林气息。" data-reveal="" data-empty-slot="false" style="--reveal-delay: 90ms;">
-          <div class="media has-photo has-gallery" data-image-slot="portfolio-22" data-gallery-count="8" role="button" tabindex="0" aria-label="植物与森，8 张组图，点击浏览" data-reserved-theme="实例客片">
-            <img data-photo="" alt="植物与森 摄影作品" src="assets/portfolio/client/8b09a8e505/01.jpg" data-gallery="[&quot;assets/portfolio/client/8b09a8e505/02.jpg&quot;,&quot;assets/portfolio/client/8b09a8e505/03.jpg&quot;,&quot;assets/portfolio/client/8b09a8e505/04.jpg&quot;,&quot;assets/portfolio/client/8b09a8e505/05.jpg&quot;,&quot;assets/portfolio/client/8b09a8e505/06.jpg&quot;,&quot;assets/portfolio/client/8b09a8e505/07.jpg&quot;,&quot;assets/portfolio/client/8b09a8e505/08.jpg&quot;]" decoding="async" loading="lazy" fetchpriority="low" draggable="false">
-          </div>
-          <figcaption>
-            <div><h3 data-edit="" data-work-title="">植物与森</h3><p class="work-card__category" data-edit="">实例客片 · 16 / 16</p><p class="work-card__editor-note" data-edit="">林间高枝、草木与飘动的浅色裙摆，把人物安放在层叠绿意中。她或倚树阅读，或在林下舒展身体，自然光带出轻盈自由的森林气息。</p></div>
-            <b>22</b>
           </figcaption>
         </figure>
           </div>
           <div class="works-loop-controls" aria-label="作品左右滑动与翻页控制" style="">
             <button id="works-loop-prev" type="button" aria-label="上一组作品" aria-disabled="true" disabled="">上一页</button>
-            <span data-works-control-status="">01 / 22</span>
+            <span data-works-control-status="">01 / 06</span>
             <button id="works-loop-next" type="button" aria-label="下一组作品" aria-disabled="false">下一页</button>
           </div>
           <i class="works-touch-aura" aria-hidden="true"></i>
@@ -540,7 +510,6 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
         <span class="about__index">ABOUT · 03</span>
       </div>
       <div class="about__copy" data-reveal="" style="--reveal-delay: 90ms;">
-        <div class="about__letter-origin">LETTER 01 · 由来信展开的自述</div>
         <p class="eyebrow" data-edit="">ABOUT THE PHOTOGRAPHER</p>
         <h2><span data-edit="">阿兰</span><em data-edit="">（b.2005）</em></h2>
         <p class="about__role" data-edit="">独立摄影师 · 南京</p>
@@ -604,7 +573,8 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
           </div>
 
           <div class="plan-choice" role="tablist" aria-label="选择适合的拍摄方式">
-            <button type="button" role="tab" data-plan-choice="light" aria-selected="true">完整写真</button>
+            <button type="button" role="tab" data-plan-choice="light" aria-selected="true">纯粹光影</button>
+            <button type="button" role="tab" data-plan-choice="creative" aria-selected="false" tabindex="-1">轻度创意</button>
             <button type="button" role="tab" data-plan-choice="deep" aria-selected="false" tabindex="-1">深度定制</button>
             <button type="button" role="tab" data-plan-choice="project" aria-selected="false" tabindex="-1">项目拍摄</button>
           </div>
@@ -612,32 +582,54 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
           <div class="service-plan-list" aria-label="拍摄服务选择">
             <article class="service-plan" data-plan-key="light" data-reveal="" tabindex="0" style="--reveal-delay: 180ms;">
               <div class="service-plan__top">
-                <span>01 · SIGNATURE</span>
-                <h3 data-edit="">完整情绪写真</h3>
+                <span>01 · LIGHT &amp; SHADOW</span>
+                <h3 data-edit="">纯粹光影拍摄</h3>
+              </div>
+              <div class="service-plan__price" aria-label="室内外699元">
+                <p><small>室内外</small><strong data-edit="">¥699</strong></p>
+              </div>
+              <p class="service-plan__summary" data-edit="">以人物与光影为核心，捕捉自然、真实而富有情绪的画面。</p>
+              <div class="service-plan__facts" aria-label="服务要点">
+                <span><b>1.5–2H</b><small>拍摄</small></span>
+                <span><b>6</b><small>张精修</small></span>
+                <span><b>30+</b><small>有效底片</small></span>
+              </div>
+              <ul>
+                <li data-edit="">1.5–2 小时拍摄，6 张精修</li>
+                <li data-edit="">拍摄中全程沟通引导</li>
+                <li data-edit="">有效底片保底 30 张全送</li>
+              </ul>
+              <button class="plan-details-toggle" type="button" aria-expanded="false" data-collapsed-label="查看包含内容" data-expanded-label="收起包含内容">查看包含内容</button>
+            </article>
+
+            <article class="service-plan" data-plan-key="creative" data-reveal="" tabindex="0" style="--reveal-delay: 180ms;">
+              <div class="service-plan__top">
+                <span>02 · CREATIVE</span>
+                <h3 data-edit="">轻度创意拍摄</h3>
               </div>
               <div class="service-plan__price" aria-label="外景1199元，室内999元">
                 <p><small>外景</small><strong data-edit="">¥1199</strong></p>
                 <p><small>室内</small><strong data-edit="">¥999</strong></p>
               </div>
-              <p class="service-plan__summary" data-edit="">适合个人写真、生日记录与轻主题创作，提供简易策划，不含妆造。</p>
+              <p class="service-plan__summary" data-edit="">适合有轻主题或创意想法的个人写真，提供简版策划与妆容、穿搭及地点建议。</p>
               <div class="service-plan__facts" aria-label="服务要点">
                 <span><b>2H</b><small>拍摄</small></span>
                 <span><b>9</b><small>张精修</small></span>
-                <span><b>100+</b><small>有效底片</small></span>
+                <span><b>80+</b><small>有效底片</small></span>
               </div>
               <ul>
-                <li data-edit="">1 份简易拍摄策划，含风格参考、妆容建议与服装搭配</li>
+                <li data-edit="">简版策划 PPT，含妆容、穿搭与地点建议</li>
                 <li data-edit="">9 张精修调色美颜（摄影师选片）</li>
-                <li data-edit="">有效底片保底 100 张全送</li>
-                <li data-edit="">拍摄时长 2h</li>
+                <li data-edit="">有效底片保底 80 张全送</li>
+                <li data-edit="">拍摄时长 2 小时；拍摄中全程沟通引导</li>
               </ul>
               <button class="plan-details-toggle" type="button" aria-expanded="false" data-collapsed-label="查看包含内容" data-expanded-label="收起包含内容">查看包含内容</button>
             </article>
 
             <article class="service-plan service-plan--premium" data-plan-key="deep" data-reveal="" tabindex="0" style="--reveal-delay: 270ms;">
               <div class="service-plan__top">
-                <span>02 · PRIVATE CREATION</span>
-                <h3 data-edit="">深度私人定制写真</h3>
+                <span>03 · PRIVATE CREATION</span>
+                <h3 data-edit="">深度定制化创意拍摄</h3>
               </div>
               <div class="service-plan__price" aria-label="外景2099元，室内1899元">
                 <p><small>外景</small><strong data-edit="">¥2099</strong></p>
@@ -647,30 +639,30 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
               <div class="service-plan__facts" aria-label="服务要点">
                 <span><b>3–4H</b><small>拍摄</small></span>
                 <span><b>12</b><small>张精修</small></span>
-                <span><b>200+</b><small>有效底片</small></span>
+                <span><b>150+</b><small>有效底片</small></span>
               </div>
               <ul>
-                <li data-edit="">已包含妆造：从业 3 年化妆师定制个性妆容与发型</li>
-                <li data-edit="">1 份完整定制拍摄策划 PPT，含主题构思、参考画面、妆容设计与服装搭配</li>
-                <li data-edit="">如拍摄需要，安排专门助理协助</li>
+                <li data-edit="">资深化妆师定制妆发</li>
+                <li data-edit="">完整定制策划 PPT，含妆容、穿搭与地点建议</li>
+                <li data-edit="">如拍摄主题需要助理协助，套餐已包含助理费用</li>
                 <li data-edit="">12 张精修调色美颜（摄影师选片）</li>
-                <li data-edit="">有效底片保底 200 张全送</li>
-                <li data-edit="">拍摄时长 3–4h</li>
-                <li data-edit="">返图后 1 个月内，每张图可以调整 1 次</li>
+                <li data-edit="">有效底片保底 150 张全送</li>
+                <li data-edit="">拍摄时长 3–4 小时；拍摄中全程沟通引导</li>
+                <li data-edit="">所有成片 1 个月内接受 1 次调整</li>
               </ul>
               <button class="plan-details-toggle" type="button" aria-expanded="false" data-collapsed-label="查看包含内容" data-expanded-label="收起包含内容">查看包含内容</button>
             </article>
 
             <article class="service-plan service-plan--project" data-plan-key="project" data-reveal="" tabindex="0" style="--reveal-delay: 270ms;">
               <div class="service-plan__top">
-                <span>03 · CUSTOM PROJECT</span>
-                <h3 data-edit="">商业 · 婚礼 · 长时间跟拍</h3>
+                <span>04 · CUSTOM PROJECT</span>
+                <h3 data-edit="">商业 · 婚礼 · 长期项目</h3>
               </div>
               <div class="service-plan__price service-plan__price--consult" aria-label="根据项目需求沟通报价">
                 <p><small>项目报价</small><strong data-edit="">面议</strong></p>
                 <p><small>拍摄安排</small><strong data-edit="">沟通</strong></p>
               </div>
-              <p class="service-plan__summary" data-edit="">适合商业内容、婚礼纪实、活动记录与需要长时间跟拍的项目。</p>
+              <p class="service-plan__summary" data-edit="">适合商业内容、婚礼纪实、活动记录，以及需要持续跟进与前期策划的长期项目。</p>
               <div class="service-plan__facts" aria-label="项目服务要点">
                 <span><b>CUSTOM</b><small>拍摄时长</small></span>
                 <span><b>PROJECT</b><small>交付数量</small></span>
@@ -678,7 +670,7 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
               </div>
               <ul>
                 <li data-edit="">拍摄时长、人员与设备配置根据项目需求确定</li>
-                <li data-edit="">可沟通商业拍摄、婚礼纪实、活动记录或长时间跟拍</li>
+                <li data-edit="">可沟通商业拍摄、婚礼纪实、活动记录或带策划的长期项目</li>
                 <li data-edit="">成片数量、底片交付与精修标准按项目单独确认</li>
                 <li data-edit="">报价将综合日期、时长、地点、后期与使用范围制定</li>
                 <li data-edit="">咨询时可直接发送项目简介、参考图、日期和预算</li>
@@ -703,7 +695,7 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
                   <p><span data-edit="">第三视角拍摄花絮</span><b data-edit="">¥200</b></p>
                   <p><span data-edit="">双人或夜间拍摄</span><b data-edit="">加收 ¥400</b></p>
                 </div>
-                <p class="service-makeup-note" data-edit="">完整情绪写真不含妆造，可另选化妆老师根据脸型与五官设计妆容，单独收费 ¥188 / 位，也可以自备妆造；深度私人定制写真已包含妆容与发型。暂不接三人及以上拍摄。</p>
+                <p class="service-makeup-note" data-edit="">轻度创意拍摄不含妆造，可另选化妆老师根据脸型与五官设计妆容，单独收费 ¥188 / 位，也可以自备妆造；深度定制化创意拍摄已包含妆容与发型。暂不接三人及以上拍摄。</p>
                 <div class="service-makeup-images" aria-label="化妆老师例图作品">
                   <figure><img src="assets/makeup-reference-01.jpg" alt="化妆老师例图作品一" loading="lazy" decoding="async" width="1280" height="960" draggable="false"><figcaption>MAKEUP · 01</figcaption></figure>
                   <figure><img src="assets/makeup-reference-02.jpg" alt="化妆老师例图作品二" loading="lazy" decoding="async" width="1280" height="960" draggable="false"><figcaption>MAKEUP · 02</figcaption></figure>
@@ -764,7 +756,7 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
     <section class="section contact len-ambient-section" id="contact" style=""><i class="len-ambient-layer" aria-hidden="true"></i>
       <div class="contact__lead" data-reveal="" style="--reveal-delay: 0ms;">
         <p class="eyebrow" data-edit="">LET'S CREATE SOMETHING REAL</p>
-        <h2 class="contact-title" data-edit=""><span class="contact-title__line">如果你也喜欢有光、</span><span class="contact-title__line contact-title__line--accent">有风、<em class="contact-title__accent">有情绪的照片。</em></span></h2>
+        <h2 class="contact-title" data-edit=""><span class="contact-title__line">关于美，</span><span class="contact-title__line contact-title__line--accent"><em class="contact-title__accent">我想提供另一种可能</em></span></h2>
         <p data-edit="">欢迎带着一个模糊的想法来找我。我们可以从一首歌、一段文字、一件衣服，或某个你想记住的瞬间开始。</p>
       </div>
 
@@ -816,7 +808,7 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
 
   <section class="gallery-page" id="gallery-page" role="dialog" aria-modal="true" aria-labelledby="gallery-page-title" hidden="">
     <header class="gallery-page__header">
-      <button class="gallery-page__back" id="gallery-page-back" type="button" style="">← 返回作品</button>
+      <button class="gallery-page__back" id="gallery-page-back" type="button" style="">←</button>
       <div class="gallery-page__title">
         <span>LEN · SELECTED STORY</span>
         <h2 id="gallery-page-title">光影万千</h2>
@@ -892,6 +884,7 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
     <div class="owner-tools__actions">
       <button class="primary" id="edit-toggle" type="button">开始编辑</button>
       <button id="work-add-group" type="button">新增作品组</button>
+      <button id="work-clear-all" type="button" class="danger">清空作品组</button>
       <button id="export-html" type="button">导出 index.html</button>
     </div>
     <label class="owner-tools__autosave" for="autosave-toggle">
@@ -916,9 +909,10 @@ html.len-returning-today #intro.len-splash-v1.is-leaving{animation-duration:.36s
   <script src="assets/v51-disclosure-motion.js"></script>
   <script src="assets/mobile-runtime.js"></script>
   <script src="assets/mobile-works.js"></script>
+  <script src="assets/exhibition-media.js"></script>
+  <script src="assets/living-exhibition.js"></script>
 
 
 
 
 </body></html>
-

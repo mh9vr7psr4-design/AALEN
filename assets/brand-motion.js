@@ -92,7 +92,7 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobileViewport = window.matchMedia("(max-width: 900px)");
     const clamp = (value, minimum = 0, maximum = 1) => Math.min(maximum, Math.max(minimum, value));
-    const worksGrid = mobileViewport.matches ? null : document.querySelector("#works .works-grid");
+    const worksGrid = mobileViewport.matches || document.querySelector("#works[data-living-exhibition]") ? null : document.querySelector("#works .works-grid");
     let workCards = Array.from(worksGrid?.querySelectorAll(".work-card") || []);
     const observedRatioImages = /* @__PURE__ */ new WeakSet();
     let ratioFrame = 0;
@@ -425,6 +425,7 @@
   (() => {
     "use strict";
     const root = document.documentElement;
+    if (document.querySelector("#works[data-living-exhibition]")) return;
     const scrollArea = document.getElementById("works-exhibit-scroll");
     const sticky = scrollArea?.querySelector(".works-exhibit__sticky");
     const scene = scrollArea?.querySelector(".works-exhibit__scene");

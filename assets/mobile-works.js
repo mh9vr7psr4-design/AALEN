@@ -45,6 +45,7 @@
     about?.classList.add("about-story-complete", "is-about-letter-open");
     about?.classList.remove("is-about-story-awaiting", "is-about-letter-unfolding", "is-about-origin-rising");
 
+    if (section.hasAttribute("data-living-exhibition")) return;
     const setExpanded = value => {
       const open = Boolean(value || editing);
       if (open === expanded) return;
