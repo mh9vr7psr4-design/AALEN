@@ -2,11 +2,6 @@
       "use strict";
 
       const root = document.documentElement;
-      const intro = document.getElementById("intro");
-      const skip = document.getElementById("intro-skip");
-      const introProgress = document.getElementById("intro-progress");
-      const introProgressFill = document.getElementById("intro-progress-fill");
-      const introProgressValue = document.getElementById("intro-progress-value");
       const editToggle = document.getElementById("edit-toggle");
       const exportButton = document.getElementById("export-html");
       const fileInput = document.getElementById("owner-file-input");
@@ -75,8 +70,6 @@
       let fileAction = "add";
       let imageImportBusy = false;
       let toastTimer = 0;
-      let introFrame = 0;
-      let introLeaving = false;
       let lightboxTimer = 0;
       let activeGallery = [];
       let activeGalleryIndex = 0;
@@ -231,79 +224,7 @@
         }
       });
 
-      root.classList.add("intro-lock");
-      const introBoot = window.__lenIntroBoot;
-      const introStartedAt = Number(introBoot?.startedAt) || performance.now();
-
-      const setIntroProgress = (value) => {
-        const safeValue = Math.max(0, Math.min(100, Math.round(value)));
-        introProgressFill.style.transform = `scaleX(${safeValue / 100})`;
-        introProgressValue.textContent = String(safeValue);
-        introProgress.setAttribute("aria-valuenow", String(safeValue));
-      };
-
-      const revealSite = () => {
-        if (introLeaving) return;
-        introLeaving = true;
-        window.cancelAnimationFrame(introFrame);
-        if (introBoot?.stop) introBoot.stop();
-        if (introBoot?.failsafe) window.clearTimeout(introBoot.failsafe);
-        window.__lenIntroBoot = null;
-        setIntroProgress(100);
-        window.setTimeout(() => {
-          root.classList.add("intro-reveal");
-          intro.classList.add("is-leaving");
-          window.setTimeout(() => {
-            intro.classList.add("is-hidden");
-            root.classList.remove("intro-lock");
-          }, reduceMotion ? 30 : introBoot?.returningToday ? 360 : 650);
-        }, reduceMotion ? 20 : introBoot?.returningToday ? 40 : 100);
-      };
-
-      const enterSite = () => {
-        revealSite();
-      };
-
-      const waitForHero = () => {
-        const heroImage = document.querySelector(".hero__media > img");
-        if (!heroImage) return Promise.resolve();
-
-        const loaded = heroImage.complete && heroImage.naturalWidth
-          ? Promise.resolve()
-          : new Promise((resolve) => {
-              heroImage.addEventListener("load", resolve, { once: true });
-              heroImage.addEventListener("error", resolve, { once: true });
-            });
-
-        return loaded.then(() => {
-          intro.classList.add("is-imaged");
-          introBoot?.setTarget?.(84);
-          if (!heroImage.decode) return;
-          return heroImage.decode().catch(() => {});
-        });
-      };
-
-      const waitForWindowLoad = () => document.readyState === "complete"
-        ? Promise.resolve()
-        : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-
-      const delay = (milliseconds) => new Promise((resolve) => {
-        window.setTimeout(resolve, Math.max(0, milliseconds));
-      });
-
-      const finishIntro = async () => {
-        const criticalReady = Promise.all([waitForHero(), waitForWindowLoad()]);
-        const elapsed = performance.now() - introStartedAt;
-        const holdDuration = reduceMotion ? 120 : 4400;
-        const minimumHold = delay(holdDuration - elapsed);
-        const guardedReady = Promise.race([criticalReady, delay(holdDuration)]);
-        await Promise.all([minimumHold, guardedReady]);
-        revealSite();
-      };
-
-      skip.addEventListener("click", enterSite);
-
-      finishIntro();
+      if (!root.classList.contains("intro-lock")) root.classList.add("intro-reveal");
 
       if (isLocalFile) {
         root.classList.add("local-mode");
@@ -672,6 +593,16 @@
         galleryPageWidth = galleryPageTrack.clientWidth;
         galleryPageCenters = Array.from(galleryPageTrack.children, item => item.offsetLeft + item.offsetWidth / 2);
       };
+      const hydrateGalleryAround = (index) => {
+        const items = galleryPageTrack.children;
+        for (let nearby = Math.max(0, index - 1); nearby <= Math.min(index + 1, items.length - 1); nearby++) {
+          const image = items[nearby].querySelector("img[data-deferred-src]");
+          if (!image) continue;
+          image.src = image.dataset.deferredSrc;
+          delete image.dataset.deferredSrc;
+        }
+      };
+
       const updateGalleryPagePosition = () => {
         galleryPageScrollFrame = 0;
         const items = galleryPageTrack.children;
@@ -688,6 +619,7 @@
           }
         });
 
+        hydrateGalleryAround(nearestIndex);
         if (activeGalleryIndex === nearestIndex) return;
         activeGalleryIndex = nearestIndex;
         galleryPageCounter.textContent =
@@ -737,12 +669,13 @@
           const image = document.createElement("img");
           const caption = document.createElement("figcaption");
           figure.className = "gallery-page__item";
-          image.src = source;
           image.alt = `${activeGalleryLabel} ${index + 1}`;
           image.decoding = "async";
           image.loading = index < 2 ? "eager" : "lazy";
           image.fetchPriority = index === 0 ? "high" : "low";
           image.draggable = false;
+          if (index < 2 || !window.matchMedia("(max-width: 900px)").matches) image.src = source;
+          else image.dataset.deferredSrc = source;
           caption.textContent = `${String(index + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
           figure.append(image, caption);
           galleryPageTrack.append(figure);
@@ -1440,7 +1373,7 @@
           "v57-ios-motion"
         );
         clone.removeAttribute("data-quality");
-        clone.classList.add("intro-lock");
+        clone.classList.remove("intro-lock");
 
         clone.querySelectorAll("[contenteditable]").forEach((item) => {
           item.removeAttribute("contenteditable");
@@ -1448,19 +1381,9 @@
         });
 
         const clonedIntro = clone.querySelector("#intro");
-        const clonedIntroSkip = clone.querySelector("#intro-skip");
-        if (clonedIntro) clonedIntro.classList.remove("is-hidden", "is-leaving", "is-ready", "is-imaged");
-        if (clonedIntroSkip) {
-          clonedIntroSkip.textContent = "跳过 ↗";
-          clonedIntroSkip.setAttribute("aria-label", "跳过开屏动画");
-        }
-
-        const clonedProgress = clone.querySelector("#intro-progress");
-        const clonedProgressFill = clone.querySelector("#intro-progress-fill");
-        const clonedProgressValue = clone.querySelector("#intro-progress-value");
-        if (clonedProgress) clonedProgress.setAttribute("aria-valuenow", "0");
-        if (clonedProgressFill) clonedProgressFill.style.transform = "scaleX(0)";
-        if (clonedProgressValue) clonedProgressValue.textContent = "0";
+        if (clonedIntro) clonedIntro.hidden = true;
+        const clonedIntroStage = clone.querySelector("#intro-b01-stage");
+        clonedIntroStage?.removeAttribute("style");
 
         const clonedHeader = clone.querySelector(".site-header");
         const clonedBackToTop = clone.querySelector("#back-to-top");

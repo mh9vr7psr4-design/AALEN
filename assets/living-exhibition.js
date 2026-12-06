@@ -100,7 +100,10 @@
    out=current.slice();const n=entering.length+extras.length,indices=shuffle(Array.from({length:n},(_,i)=>i));
    const inFrames=p.map((o,i)=>opening&&!reduced.matches?orbitFrames(o,indices[i],n):keyframes(o,i,true,opening,request.direction));
    const extraFrames=extras.map((o,i)=>orbitFrames(o.p,indices[entering.length+i],n,true));
-   const oldFrames=out.map((b,i)=>keyframes(null,i,false,false,request.direction));
+    const oldFrames=out.map((b,i)=>keyframes(null,i,false,false,request.direction));
+    if(mobile.matches) for(const frames of [...inFrames,...extraFrames,...oldFrames]) {
+     for(const frame of frames) delete frame.filter;
+    }
    const frag=document.createDocumentFragment();
    entering.forEach((b,i)=>{b.style.opacity='0';b.style.transform=inFrames[i][0].transform||'none';b.style.filter=inFrames[i][0].filter||'none';b.style.zIndex=String(30+i);frag.append(b);});
    extras.forEach((o,i)=>{o.b.style.opacity='0';o.b.style.transform=extraFrames[i][0].transform||'none';o.b.style.filter=extraFrames[i][0].filter||'none';o.b.style.zIndex=String(extraFrames[i].baseZ||15+i);frag.append(o.b);});
@@ -268,7 +271,13 @@
  function state(){requestChromeSync();if(!readyToRun()){clearTimer();return;}if(!current.length&&!busy)advance();else schedule();}
  const obs=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.25;state();},{threshold:[0,.25]});obs.observe(stage);
  new MutationObserver(state).observe(root,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',state);
- window.addEventListener('len:works-changed',refresh);
+  let catalogReady = !mobile.matches;
+  let catalogChanged = true;
+  function refreshCatalog() {
+   catalogChanged = true;
+   if (catalogReady) { catalogChanged = false; void refresh(); }
+  }
+ window.addEventListener('len:works-changed',refreshCatalog);
  let observedGeometry=geometry(),resizeTimer=0;
  new ResizeObserver(()=>{const g=geometry();if(g[0]===observedGeometry[0]&&g[1]===observedGeometry[1])return;observedGeometry=g;resizeNeeded=true;clearTimeout(resizeTimer);resizeTimer=setTimeout(schedule,160);}).observe(stage);
  let start=null,swiped=false;stage.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};swiped=false;});stage.addEventListener('pointerup',e=>{if(start&&Math.abs(e.clientX-start.x)>55&&Math.abs(e.clientX-start.x)>Math.abs(e.clientY-start.y)*1.3){swiped=true;advance(true,e.clientX<start.x?1:-1);setTimeout(()=>swiped=false,250);}start=null;});stage.addEventListener('pointercancel',()=>start=null);
@@ -313,5 +322,14 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){tiltPointer=null;tiltClear();}});
  window.addEventListener('blur',()=>{tiltPointer=null;tiltClear();});
  window.addEventListener('scroll',tiltUpdate,{passive:true});
- refresh();
+ if (catalogReady) refreshCatalog();
+  else {
+   const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    catalogReady = true;
+    if (catalogChanged) refreshCatalog();
+   }, { rootMargin: '360px 0px' });
+   nearby.observe(stage);
+  }
 })();
