@@ -1,5 +1,6 @@
-(() => {
+(function mountPaper() {
   'use strict';
+  if (window.LEN_HOLD?.(mountPaper)) return;
 
   // The cut paper does not share the colour, views or contours of the film rig.
   // The tip is at (86.4, 70) in the drawing. The perch uses precisely this origin.
@@ -225,7 +226,8 @@
     };
   }
 
-  const footer=document.querySelector('.contact-foot'),replay=footer.querySelector('.contact-replay');
+  const footer=document.querySelector('.contact-foot'),replay=footer?.querySelector('.contact-replay');
+  if (!replay) return;
   replay.insertAdjacentHTML('afterbegin',butterfly);
   mount(footer,replay,true);
   let release;

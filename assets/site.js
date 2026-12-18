@@ -1,5 +1,6 @@
-(() => {
+(function mountGallery() {
   'use strict';
+  if (window.LEN_HOLD?.(mountGallery)) return;
   const $ = s => document.querySelector(s);
   const root = document.documentElement, mast = $('#mast'), wall = $('#plates');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -379,8 +380,8 @@
   }));
   window.LEN_REFRESH = build;
   build();
-  window.LEN_VIEW.route();
-  window.LEN_START();
+  window.LEN_VIEW?.route();
+  window.LEN_START?.();
   if (location.hash && $('#viewer').hidden) requestAnimationFrame(() => {
     document.getElementById(location.hash.slice(1))?.scrollIntoView(); schedule();
   });

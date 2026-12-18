@@ -1,5 +1,6 @@
-(() => {
+(function organizeCollections() {
   'use strict';
+  if (window.LEN_HOLD?.(organizeCollections)) return;
   // Preserve the V83 image records and permalinks while separating the two
   // sittings. Restoring a legacy backup should give the same result as a new visit.
   function organize(data) {

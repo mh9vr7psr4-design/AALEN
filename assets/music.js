@@ -1,5 +1,6 @@
-(() => {
+(function mountMusic() {
   'use strict';
+  if (window.LEN_HOLD?.(mountMusic)) return;
   const audio = document.getElementById('soundtrack');
   if (!audio) return;
   const controls = [...document.querySelectorAll('.sound, .contact-audio, #viewer-audio')];

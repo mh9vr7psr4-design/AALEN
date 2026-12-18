@@ -14,16 +14,82 @@
 <script>
 try {
   const params = new URLSearchParams(location.search);
+  // A temporary HTTP error must not turn a film visit into a silent skip.
+  // Keep native deferred execution on the normal path. On a failed request
+  // retry only that file once, then resume dependent scripts in source order.
+  let pending = 0, parsed = false, unavailable = false;
+  const queue = new Map();
+  const release = () => {
+    if (!parsed || pending) return;
+    const root = document.documentElement;
+    if (unavailable) {
+      root.classList.remove('opening');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.reload = '';
+      button.textContent = '重新加载';
+      button.style.cssText = 'position:fixed;inset:0;z-index:100;width:100%;height:100%;background:#111915;color:#fffef5;border:0;font-size:16px;letter-spacing:.2em';
+      button.onclick = () => location.reload();
+      document.body.append(button);
+      return;
+    }
+    if (!root.classList.contains('opening') || !document.getElementById('screen')?.hidden) return;
+    root.classList.remove('opening');
+    // If even the second request for the player failed, the photo can still enter.
+    document.getElementById('cover')?.animate?.([
+      {opacity:0,transform:'scale(.43)'},{opacity:1,transform:'scale(1)'}
+    ],{duration:2250,easing:'cubic-bezier(.22,.62,.22,1)'});
+  };
+  window.LEN_HOLD = start => {
+    if (unavailable) return true;
+    if (!pending) return false;
+    queue.set(new URL(document.currentScript.src).pathname,start);
+    return true;
+  };
+  function retry(event) {
+    const node = event.target;
+    if (node.parentNode !== document.head || !node.matches('script[defer][src],link[rel="stylesheet"]')) return;
+    const script = node.tagName === 'SCRIPT';
+    const url = new URL(script ? node.src : node.href);
+    if (url.origin !== location.origin || url.searchParams.has('retry')) return;
+    url.searchParams.set('retry','1');
+    const copy = document.createElement(script ? 'script' : 'link');
+    if (script) copy.src = url.href;
+    else {copy.rel='stylesheet';copy.href=url.href;}
+    pending++;
+    copy.onload = copy.onerror = result => {
+      if (script) copy.remove();
+      if (result.type === 'error' && /\/(data\.js|init\.js|site\.js|main\.css)$/.test(url.pathname)) unavailable = true;
+      if (--pending) return;
+      if (unavailable) {
+        queue.clear();
+        release();
+        return;
+      }
+      for (const file of document.querySelectorAll('script[defer][src]')) {
+        const path = new URL(file.src).pathname;
+        const start = queue.get(path);
+        if (!start) continue;
+        queue.delete(path);
+        start();
+      }
+      if (parsed) window.LEN_RESTORE_TEXT?.();
+      release();
+    };
+    node.after(copy);
+  }
+  if (location.protocol !== 'file:' && params.get('edit')!=='1') document.addEventListener('error',retry,true);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.removeEventListener('error',retry,true);
+    parsed = true;
+    release();
+  }, {once:true});
   const direct = params.has('work') || params.get('edit')==='1' || (location.hash && location.hash!=='#top');
   window.LEN_FILM_URL = tall => tall ? 'assets/atrium-m.mp4?v=841' : 'assets/atrium-d.mp4';
   if (!direct &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
       !/2g/.test(navigator.connection?.effectiveType)) {
     document.documentElement.classList.add('opening');
-    // Let a slow bundle finish. Clear the gate only if the player failed to mount.
-    document.addEventListener('DOMContentLoaded', () => {
-      if (document.getElementById('screen')?.hidden) document.documentElement.classList.remove('opening');
-    }, {once:true});
     const tall = matchMedia('(orientation:portrait)').matches;
     const v = window.LEN_PRIMED = document.createElement('video');
     v.muted = v.defaultMuted = v.playsInline = true;
@@ -41,15 +107,15 @@ try {
 <link rel="stylesheet" href="assets/contact.css">
 <link rel="stylesheet" href="assets/editor.css">
 <script defer src="assets/data.js"></script>
-<script defer src="assets/init.js"></script>
+<script defer src="assets/init.js?v=842"></script>
 <script defer src="assets/editor.js"></script>
 <script defer src="assets/contact.js"></script>
 <script defer src="assets/viewer.js"></script>
 <script defer src="assets/camera.js"></script>
-<script defer src="assets/opening.js?v=841"></script>
-<script defer src="assets/paper.js"></script>
-<script defer src="assets/site.js?v=841"></script>
-<script defer src="assets/music.js"></script>
+<script defer src="assets/opening.js?v=842"></script>
+<script defer src="assets/paper.js?v=842"></script>
+<script defer src="assets/site.js?v=842"></script>
+<script defer src="assets/music.js?v=842"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

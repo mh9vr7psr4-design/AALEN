@@ -1,5 +1,6 @@
-(() => {
+(function mountPlayer() {
   'use strict';
+  if (window.LEN_HOLD?.(mountPlayer) || !window.LEN_CAMERA) return;
   const $ = s => document.querySelector(s);
   const root = document.documentElement, stage = $('#top'), cover = $('#cover');
   const screen = $('#screen'), placeholder = $('#screen video');
