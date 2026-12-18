@@ -105,6 +105,7 @@
       </div>
     </div>
     <footer class="contact-foot">
+      <a class="contact-brand" href="#top" aria-label="LEN 首页"><img src="assets/len.webp" width="79" height="31" alt="LEN"></a>
       <button type="button" class="contact-replay">重映开场</button>
       <a href="#top">返回顶部 ↑</a>
     </footer>
@@ -232,34 +233,7 @@
     });
   });
 
-  const music = find('.contact-audio');
-  let player;
-  const pauseMusic = () => player?.pause();
-  music.addEventListener('click', async () => {
-    if (!player) {
-      player = new Audio('assets/possible-dreams-web.mp3');
-      player.onplay = () => {
-        music.textContent = '暂停音乐';
-        music.setAttribute('aria-pressed', 'true');
-      };
-      player.onpause = () => {
-        music.textContent = '播放音乐';
-        music.setAttribute('aria-pressed', 'false');
-      };
-    }
-    if (!player.paused) return pauseMusic();
-    try { await player.play(); } catch (_) {
-      if (!player.paused) return;
-      music.textContent = '重新播放';
-      music.setAttribute('aria-pressed', 'false');
-    }
-  });
-  const letter = find('#contact-letter');
-  disclosure(find('.contact-letter-button'), letter, null, pauseMusic);
-  find('.contact-replay').addEventListener('click', () => {
-    pauseMusic();
-    window.LEN_REPLAY?.();
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseMusic(); });
-  window.addEventListener('pagehide', pauseMusic);
+
+  disclosure(find('.contact-letter-button'), find('#contact-letter'), null);
+  find('.contact-replay').addEventListener('click', () => window.LEN_REPLAY?.());
 })();

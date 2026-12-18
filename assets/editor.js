@@ -22,7 +22,7 @@
   // This deferred script runs before the gallery, contact sheet and intro mount.
   // An export must be bootable even when made with a gallery or the menu open.
   const template = document.documentElement.cloneNode(true);
-  template.classList.remove("opening","viewing");
+  template.classList.remove("opening","arrived","viewing");
   const payload = template.querySelector("#len-owner-data");
   payload.textContent = "";
   const launch = document.createElement("button");
@@ -369,7 +369,7 @@
       if (!record) return report("当前页面还没有本机草稿");
       if (!validBackup(record)) throw new Error("无效备份");
       if (!confirm("恢复 " + new Date(record.saved).toLocaleString() + " 的备份？当前修改和本机草稿将被替换。")) return;
-      draft = record.data;
+      draft = window.LEN_ORGANIZE(record.data);
       draft.texts ||= {};
       groupIndex = 0;
       drawGroup();

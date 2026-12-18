@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111513">
+<meta name="theme-color" content="#171d1b">
 <meta name="description" content="南京独立摄影师阿兰的个人摄影展。人像摄影、创意策划与拍摄预约。">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="LEN 摄影 · 阿兰">
@@ -11,16 +11,20 @@
 <meta property="og:image" content="https://alenphoto.com/assets/img/hero-m.webp">
 <title>LEN 摄影 · 阿兰</title>
 <link rel="icon" href="assets/len.webp">
-<link rel="preload" as="font" href="assets/len-light.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/main.css">
+<link rel="stylesheet" href="assets/folio.css">
+<link rel="stylesheet" href="assets/viewer.css">
 <link rel="stylesheet" href="assets/contact.css">
 <link rel="stylesheet" href="assets/editor.css">
 <script>
 try {
-  if (!location.hash && !location.search && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    !sessionStorage.getItem('len:83:seen') && !navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType)) {
+  const params = new URLSearchParams(location.search);
+  const direct = params.has('work') || params.get('edit')==='1' || (location.hash && location.hash!=='#top');
+  if (!direct &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
+      !/2g/.test(navigator.connection?.effectiveType)) {
     document.documentElement.classList.add('opening');
-    window.revealLimit=setTimeout(()=>document.documentElement.classList.remove('opening'),3500);
+    window.revealLimit = setTimeout(() => document.documentElement.classList.remove('opening'),4200);
   }
 } catch {}
 </script>
@@ -28,39 +32,150 @@ try {
 <script defer src="assets/init.js"></script>
 <script defer src="assets/editor.js"></script>
 <script defer src="assets/contact.js"></script>
+<script defer src="assets/viewer.js"></script>
+<script defer src="assets/camera.js"></script>
+<script defer src="assets/opening.js"></script>
+<script defer src="assets/paper.js"></script>
 <script defer src="assets/site.js"></script>
+<script defer src="assets/music.js"></script>
 </head>
 <body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="arr" viewBox="0 0 48 20"><path d="M1 10h45M36 1l10 9-10 9"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 20 20"><path d="M2 18 18 2M3 2h15v15"/></symbol>
+    <linearGradient id="satin" x1=".1" y1=".9" x2=".86" y2=".06">
+      <stop stop-color="#417873"/><stop offset=".34" stop-color="#a8d5cf"/><stop offset=".74" stop-color="#eff7f6"/><stop offset="1" stop-color="#acc8e2"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".04" y1=".03" x2=".9" y2=".98">
+      <stop stop-color="#639c97"/><stop offset=".5" stop-color="#daefeb"/><stop offset=".85" stop-color="#78b4b9"/><stop offset="1" stop-color="#56769f"/>
+    </linearGradient>
+    <radialGradient id="nacre" cx="42" cy="31" r="13" fx="40" fy="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#fffdf0"/>
+      <stop offset=".8" stop-color="#d6e0dc"/><stop offset="1" stop-color="#88958c"/>
+    </radialGradient>
+    <circle id="pearl" cx="44" cy="33" r="10" fill="url(#nacre)" stroke="#fffced" stroke-width=".8"/>
+    <radialGradient id="silk" cx="42" cy="31" r="13" fx="40" fy="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffdef"/><stop offset=".45" stop-color="#e9ece2"/>
+      <stop offset=".76" stop-color="#acccc3"/><stop offset="1" stop-color="#467979"/>
+    </radialGradient>
+    <g id="thorax" fill="currentColor">
+      <path d="M44 54C42 52 41 36 42 31Q44 26 46 31C47 36 46 52 44 54Z"/>
+      <path d="M44 33Q43 23 36 18M44 33Q45 23 52 18" stroke="currentColor" stroke-linecap="round" stroke-width="1" fill="none"/>
+    </g>
+    <symbol id="wing" viewBox="0 0 44 66">
+      <g transform="translate(44.64 1.25) scale(-.041 .049)">
+        <path d="M51 663 C186 596 526 519 702 577 Q808 606 845 690 Q848 713 831 727 Q828 756 807 790 Q800 808 776 818 Q752 873 706 899 Q683 902 656 935 Q630 969 580 978 Q548 990 524 1024 Q482 1050 442 1040 Q418 1037 387 1061 Q357 1081 325 1077 Q299 1065 274 1079 Q228 1104 202 1082 Q175 1080 154 1052 C100 984 66 820 49 694 Z" fill="currentColor"/>
+        <path d="M59 680 Q394 584 719 636 Q774 656 778 692 Q758 717 750 757 Q721 789 690 806 Q653 862 597 877 Q575 909 537 913 Q497 947 458 948 Q414 986 380 976 Q339 1004 312 997 Q261 1022 242 1000 Q210 1005 185 966 Q123 870 59 680 Z" fill="url(#shell)"/>
+        <path d="M65 680 Q265 678 497 718 Q555 700 602 647M66 676 Q248 702 388 784 Q441 762 452 741 L492 718M476 724 Q659 742 795 803M442 749 Q560 803 717 886M388 783 Q491 891 632 959M73 684 Q251 754 320 826 L388 783M320 826 Q396 946 522 1024M71 679 Q241 795 287 887 Q344 990 402 1050" stroke="#193439" stroke-opacity=".57" stroke-width="12" fill="none"/>
+        <path d="M41 674 C95 606 138 551 218 483 C382 341 612 223 836 142 Q951 97 1019 105 Q1065 113 1057 151 Q1051 180 1035 201 Q985 286 968 351 Q957 368 957 379 Q941 418 937 455 Q928 466 922 486 Q918 527 897 553 Q883 554 873 586 Q865 615 830 628 Q808 627 789 647 Q764 666 728 665 Q695 653 663 677 Q616 692 572 682 C444 670 264 678 156 682 L51 688 Z" fill="currentColor"/>
+        <path d="M52 676 C119 593 177 540 295 457 C461 326 772 181 887 159 Q974 131 982 163 Q939 222 933 263 Q907 302 890 350 Q867 388 859 448 Q841 466 833 510 Q812 537 791 552 Q767 555 749 580 Q695 586 667 610 Q634 604 602 629 Q564 623 529 637 C357 646 188 662 50 678 Z" fill="url(#satin)"/>
+        <path d="M57 669 Q270 447 528 351 Q664 290 805 182M61 675 C222 568 332 518 555 496 Q504 459 546 416 L524 353M547 418 Q738 330 956 167 Q993 145 1040 144M548 429 C683 400 812 359 967 319M543 453 Q760 430 952 391M554 495 Q770 475 934 470M55 672 C238 597 358 576 457 585 L510 555 Q547 551 555 496M451 586 Q659 565 868 599M59 676 Q327 619 425 626 Q643 619 787 646" stroke="#193439" stroke-opacity=".57" stroke-width="12" fill="none"/>
+        <g fill="#f9f1d3"><circle cx="1010" cy="157" r="21"/><circle cx="965" cy="247" r="16"/><circle cx="934" cy="315" r="16"/><circle cx="904" cy="402" r="21"/><circle cx="877" cy="474" r="16"/><circle cx="844" cy="540" r="16"/><circle cx="780" cy="594" r="21"/><circle cx="689" cy="637" r="16"/><circle cx="804" cy="699" r="16"/><circle cx="778" cy="771" r="21"/><circle cx="718" cy="834" r="16"/><circle cx="630" cy="914" r="16"/><circle cx="530" cy="975" r="21"/><circle cx="422" cy="1015" r="16"/><circle cx="315" cy="1041" r="16"/><circle cx="219" cy="1046" r="21"/></g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 <header id="mast">
-<a class="brand" href="#top" aria-label="LEN 首页"><img src="assets/len.webp" width="79" height="31" alt="LEN"></a>
-<nav aria-label="主导航"><a href="#works">作品</a><a href="#contact">沟通</a></nav>
+  <h1><a class="brand" href="#top" aria-label="LEN 首页"><img src="assets/len.webp" width="79" height="31" alt="LEN"></a></h1>
+  <nav aria-label="主导航">
+    <a href="#top" aria-current="location">首页</a><a href="#works">作品</a><a href="#contact">沟通</a>
+    <button class="sound" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+  </nav>
 </header>
 <main>
-<section id="top" aria-label="首页">
-<button type="button" id="cover" aria-label="查看完整组照">
-<picture><source media="(orientation:portrait)" srcset="assets/img/hero-m.webp"><img alt="LEN 摄影展" src="assets/img/hero-d.webp" fetchpriority="high"></picture>
-</button>
-<div class="coverline">
-<h1 data-edit="manifesto">关于美，我想提供另一种可能。</h1>
-<a class="down" href="#works" aria-label="浏览作品"><svg viewBox="0 0 32 44" width="26" height="36" fill="none" stroke="currentColor"><path d="M16 1v40M3 28l13 13 13-13"/></svg></a>
-</div>
-<button class="again" aria-label="重映开场"><svg width="26" height="24" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M20 21C13 5-2 1 2 9c2 4 1 11 10 11-11 9 4 20 8 2 4 18 19 7 8-2 9 0 8-7 10-11 4-8-11-4-18 12Zm0 4v-8l-4-6m4 6 4-6"/></svg></button>
-</section>
-<section id="works" aria-label="作品"><div id="plates"></div></section>
-<aside id="line"><p data-edit="line-one">注视一件事物，与真正看见它，</p><p data-edit="line-two">是截然不同的两回事。</p></aside>
-<section id="contact" aria-label="沟通"></section>
+  <section id="top" aria-label="首页" aria-roledescription="轮播">
+    <div id="screen" aria-label="摄影展开场" hidden>
+      <video muted playsinline webkit-playsinline x5-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+    </div>
+    <button type="button" id="cover" aria-label="浏览作品"></button>
+    <noscript><img src="assets/img/10-06-view.webp" alt="少女骑士" style="width:100%;height:100%;object-fit:cover"></noscript>
+    <div class="inscription">
+      <div id="edition" aria-live="polite" aria-atomic="true">
+        <button type="button" class="again seed" aria-label="重映开场">
+          <svg viewBox="32 21 24 24" aria-hidden="true"><use href="#pearl"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="pager">
+        <button class="back" aria-label="上一组"><svg class="icon"><use href="#arr"/></svg></button>
+        <span class="folio" aria-hidden="true"><b>01</b><i></i><span id="length"></span></span>
+        <button class="forward" aria-label="下一组"><svg class="icon"><use href="#arr"/></svg></button>
+      </div>
+      <a class="down" href="#works" aria-label="浏览作品"><svg class="icon" viewBox="0 0 22 42"><path d="M11 1V40M1 29l10 11 10-11"/></svg></a>
+      <div id="proofs" role="group" aria-label="作品"></div>
+    </div>
+  </section>
+  <svg class="traveler" viewBox="0 0 88 66" fill="currentColor" aria-hidden="true">
+    <g class="imago">
+      <use class="left" href="#wing" width="44" height="66"/>
+      <use class="right" href="#wing" width="44" height="66"/>
+      <use href="#thorax"/>
+    </g>
+    <g class="cocoon" fill="url(#silk)">
+      <g class="shell-left">
+        <path d="M44 22.4C34.2 24 32.4 37.5 44 43.6C40.5 37.4 47.1 31 44 22.4Z"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M43.5 23Q32 35 43.9 43M36.2 31C37 35 41.2 36 43 38M36.8 35Q39 37 43.5 33M38 26.5Q39.8 30.9 44.3 31" stroke="#466b6f" stroke-width=".42" opacity=".52"/>
+          <path d="M43.6 22.7C32.7 26.5 33.2 37.8 43.7 43.6M44.3 26Q39 28 36 33M36.1 30Q38.7 35 43.2 35.1M37 36C40 38 42.4 38 42.9 39M43.2 24Q33 38 43 41" stroke="#fff9dd" stroke-width=".58"/>
+        </g>
+      </g>
+      <g class="shell-right">
+        <path d="M44 22.4C53.8 24 55.6 37.5 44 43.6C40.5 37.4 47.1 31 44 22.4Z"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M44.3 23Q56 34 44.3 43M43.5 33Q48.2 31 50.9 32M43.1 38Q48 38 51 33M44.5 27Q48 27 51.3 31" stroke="#4b7779" stroke-width=".45" opacity=".69"/>
+          <path d="M44.5 22.7C54 26 55 36 44.2 43.5M44.7 25Q51.2 30 51.2 34M44 31Q47.8 31.5 50 36M43.3 35Q49 34 51.9 29M43.1 39Q47 40 50.6 35M44 42Q53.5 32 45.4 24" stroke="#fff9dd" stroke-width=".56"/>
+        </g>
+      </g>
+      <use class="intact" href="#pearl"/>
+    </g>
+  </svg>
+  <section id="works" aria-label="作品">
+    <div class="preface">
+      <button class="again" aria-label="重映开场" title="重映开场">
+        <svg class="butterfly" viewBox="0 0 88 66" fill="currentColor" aria-hidden="true">
+          <use class="l-wing" href="#wing" width="44" height="66"/><use class="r-wing" href="#wing" width="44" height="66"/>
+          <use href="#thorax"/>
+        </svg>
+      </button>
+      <p data-edit="manifesto">关于美，我想提供另一种可能。</p>
+    </div>
+    <div class="catalogue">
+      <div class="index-bar">
+        <h2>作品</h2>
+        <div class="switch" role="group" aria-label="作品布局">
+          <button aria-label="画廊" aria-pressed="true" id="grid"><svg class="icon" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/></svg></button>
+          <button aria-label="列表" aria-pressed="false" id="list"><svg class="icon" viewBox="0 0 20 20"><path d="M0 3h20M0 10h20M0 17h20" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+      <div id="plates"></div>
+    </div>
+  </section>
+  <aside id="line">
+    <div><p data-edit="line-one">注视一件事物，与真正看见它，</p><p data-edit="line-two">是截然不同的两回事。</p></div>
+  </aside>
+  <section id="contact" aria-label="沟通"></section>
 </main>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="浏览组照" hidden>
-<div class="viewTop"><button id="exit" aria-label="返回">←</button><span id="count" aria-live="polite"></span><button id="zoom">放大</button></div>
-<div id="track"></div>
-<div class="viewFoot"><button id="prev" aria-label="上一张">←</button><button id="link">复制链接</button><button id="ask">沟通拍摄</button><button id="next" aria-label="下一张">→</button></div>
-<input id="plainLink" readonly hidden aria-label="长按复制链接">
+  <div class="viewTop">
+    <button id="exit" aria-label="返回"><svg class="icon"><use href="#arr"/></svg></button>
+    <button id="about-work" aria-expanded="false" aria-controls="note"><span></span><svg class="icon" viewBox="0 0 16 16"><path d="M1 8h14M8 1v14"/></svg></button>
+    <div class="viewTools">
+      <button id="zoom">放大</button>
+      <button id="viewer-audio" type="button" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
+  <aside id="note" hidden><small></small><p></p></aside>
+  <div id="track"></div>
+  <div class="viewFoot">
+    <div class="scrub"><button id="prev" aria-label="上一张"><svg class="icon"><use href="#arr"/></svg></button><span id="count" aria-live="polite"></span><button id="next" aria-label="下一张"><svg class="icon"><use href="#arr"/></svg></button></div>
+    <div id="frames" role="group" aria-label="组照"></div>
+    <div class="share"><button id="link">复制链接</button><button id="ask">沟通拍摄<svg class="icon"><use href="#diagonal"/></svg></button></div>
+  </div>
+  <input id="plainLink" readonly hidden aria-label="长按复制链接">
 </div>
-<div id="screen" aria-label="摄影展开场">
-<picture><source media="(orientation:portrait)" srcset="assets/poster-m.jpg"><img alt="" src="assets/poster-d.jpg"></picture>
-<video muted playsinline webkit-playsinline x5-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
-<img class="signature" src="assets/len.webp" alt="LEN">
-<div class="progress" aria-hidden="true"></div>
-</div>
+<audio id="soundtrack" preload="none" loop playsinline webkit-playsinline></audio>
 <script type="application/json" id="len-owner-data"></script>
-</body></html>
+</body>
+</html>
