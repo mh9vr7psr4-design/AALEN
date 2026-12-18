@@ -133,12 +133,50 @@ nav a:after{content:"";position:absolute;bottom:4px;left:0;right:.14em;height:1p
 }
 .viewing{overflow:hidden}
 .opening{overscroll-behavior:none}
-#screen{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--black) center / cover no-repeat}
+#screen{position:absolute;inset:0;overflow:hidden;z-index:0;touch-action:none;background:var(--black) center / cover no-repeat}
 /* Keep frame zero on the wall while a mobile decoder warms up. */
 .opening #screen{display:block!important;background-image:url(atrium-d.jpg)}
 @media(orientation:portrait){.opening #screen{background-image:url(atrium-m.jpg)}}
 #screen video{display:block;width:100%;height:100%;object-fit:cover;opacity:.001}
 #screen[data-live] video{opacity:1}
+/* Illuminate the first still while the player buffers. Leave the video
+   layer untouched, especially on iOS where it can be composited natively. */
+.opening #screen:not([data-live])::before,.opening #screen.waiting::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 26%,#dafff017 47%,#fff2c908 55%,transparent 72%);
+  animation:atriumLight 2.65s ease-in-out infinite alternate
+}
+@keyframes atriumLight{from{opacity:0;transform:translate3d(-25%,0,0)}to{opacity:.95;transform:translate3d(22%,0,0)}}
+/* Only mount this scene if the native player cannot reach the end wall. */
+#screen .passage{
+  position:absolute;inset:0;z-index:2;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 37%,#49534f,#111b1e 72%);
+  animation:roomIn .4s ease-out both
+}
+#screen .passage::before{
+  content:"";position:absolute;inset:0;background:center / cover no-repeat url(still-d.webp);
+  animation:roomPush 3.6s cubic-bezier(.44,0,.72,.55) both
+}
+@media(orientation:portrait){#screen .passage::before{background-image:url(still-m.webp)}}
+#screen .flight{
+  position:absolute;left:50%;top:47%;width:min(65vw,36vh);height:auto;color:#152932;
+  animation:crossRoom 2.45s cubic-bezier(.22,.54,.55,.9) both
+}
+#screen .flight :is(.l-wing,.r-wing){animation:glassWing .32s ease-in-out infinite}
+#screen.suspended .passage,#screen.suspended .passage::before,#screen.suspended .flight,#screen.suspended .flight use{animation-play-state:paused}
+@keyframes roomIn{from{opacity:0}to{opacity:1}}
+@keyframes roomPush{from{transform:scale(1)}to{transform:scale(1.95)}}
+@keyframes glassWing{
+  0%,100%{transform:scaleX(var(--mirror,1)) skewY(0deg)}
+  52%{transform:scaleX(calc(.22 * var(--mirror,1))) skewY(12deg)}
+}
+@keyframes crossRoom{
+  0%{transform:translate3d(-50%,-50%,0) rotate(8deg) scale(1)}
+  28%{transform:translate3d(-72%,-45%,0) rotate(-19deg) scale(.53)}
+  55%{transform:translate3d(-43%,-83%,0) rotate(23deg) scale(.31)}
+  73%{opacity:1;transform:translate3d(-6%,-106%,0) rotate(31deg) scale(.17)}
+  100%{opacity:0;transform:translate3d(38%,-153%,0) rotate(13deg) scale(.05)}
+}
 .opening.arrived #screen{visibility:hidden}
 .opening #mast{background:none;color:var(--white);transform:none!important;transition:none}
 .opening #mast img{filter:none}
@@ -149,12 +187,12 @@ nav a:after{content:"";position:absolute;bottom:4px;left:0;right:.14em;height:1p
    first visible camera movement and the wall reveal then reuse them. */
 .opening:not(.arrived) #cover{
   -webkit-clip-path:inset(var(--matte,42%));clip-path:inset(var(--matte,42%));opacity:max(.001,var(--exposure,0));
-  contain:strict;pointer-events:none;overflow:hidden;will-change:opacity,clip-path
+  contain:strict;pointer-events:none;overflow:hidden;will-change:opacity,clip-path;background:#000
 }
 .opening:not(.arrived) #cover:after{opacity:max(.033,var(--ink-level,0));will-change:opacity}
 .opening:not(.arrived) #cover picture{
   width:var(--iw,100%);height:var(--ih,100%);transform-origin:0 0;
-  transform:var(--lens,none);filter:brightness(var(--illumination,1));will-change:transform
+  transform:var(--lens,none);opacity:var(--illumination,1);will-change:transform,opacity
 }
 @media(orientation:portrait){
   #cover:after,#cover[data-light]:after{background:linear-gradient(180deg,#090f1180,transparent 19%,transparent 35%,#0c121443 52%,#0c11138a 79%,#090d10a6),linear-gradient(40deg,#0006,transparent 64%)}

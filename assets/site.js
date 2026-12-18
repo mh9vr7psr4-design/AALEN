@@ -189,7 +189,7 @@
   $('.back').onclick = () => change(index-1,-1);
   $('.forward').onclick = () => change(index+1);
   vertical.addEventListener('change',() => {
-    if (root.classList.contains('opening') && $('#screen video').currentTime >= window.LEN_CAMERA.duration*.6) return;
+    if (root.classList.contains('opening') && (cover.style.getPropertyValue('--lens') || root.classList.contains('arrived'))) return;
     slides.forEach(({g,d,m},n)=>{
       const ph = g.photos[vertical.matches ? m : d];
       proofs.children[n].firstElementChild.src = ph.thumb || ph.src;

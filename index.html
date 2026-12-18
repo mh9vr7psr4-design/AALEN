@@ -11,32 +11,44 @@
 <meta property="og:image" content="https://alenphoto.com/assets/img/hero-m.webp">
 <title>LEN 摄影 · 阿兰</title>
 <link rel="icon" href="assets/len.webp">
-<link rel="stylesheet" href="assets/main.css">
-<link rel="stylesheet" href="assets/folio.css">
-<link rel="stylesheet" href="assets/viewer.css">
-<link rel="stylesheet" href="assets/contact.css">
-<link rel="stylesheet" href="assets/editor.css">
 <script>
 try {
   const params = new URLSearchParams(location.search);
   const direct = params.has('work') || params.get('edit')==='1' || (location.hash && location.hash!=='#top');
+  window.LEN_FILM_URL = tall => tall ? 'assets/atrium-m.mp4?v=841' : 'assets/atrium-d.mp4';
   if (!direct &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
       !/2g/.test(navigator.connection?.effectiveType)) {
     document.documentElement.classList.add('opening');
-    window.revealLimit = setTimeout(() => document.documentElement.classList.remove('opening'),4200);
+    // Let a slow bundle finish. Clear the gate only if the player failed to mount.
+    document.addEventListener('DOMContentLoaded', () => {
+      if (document.getElementById('screen')?.hidden) document.documentElement.classList.remove('opening');
+    }, {once:true});
+    const tall = matchMedia('(orientation:portrait)').matches;
+    const v = window.LEN_PRIMED = document.createElement('video');
+    v.muted = v.defaultMuted = v.playsInline = true;
+    v.setAttribute('webkit-playsinline','');
+    v.setAttribute('x5-playsinline','');
+    v.poster = tall ? 'assets/atrium-m.jpg' : 'assets/atrium-d.jpg';
+    v.preload = 'auto';
+    v.src = window.LEN_FILM_URL(tall);
   }
 } catch {}
 </script>
+<link rel="stylesheet" href="assets/main.css?v=841">
+<link rel="stylesheet" href="assets/folio.css">
+<link rel="stylesheet" href="assets/viewer.css">
+<link rel="stylesheet" href="assets/contact.css">
+<link rel="stylesheet" href="assets/editor.css">
 <script defer src="assets/data.js"></script>
 <script defer src="assets/init.js"></script>
 <script defer src="assets/editor.js"></script>
 <script defer src="assets/contact.js"></script>
 <script defer src="assets/viewer.js"></script>
 <script defer src="assets/camera.js"></script>
-<script defer src="assets/opening.js"></script>
+<script defer src="assets/opening.js?v=841"></script>
 <script defer src="assets/paper.js"></script>
-<script defer src="assets/site.js"></script>
+<script defer src="assets/site.js?v=841"></script>
 <script defer src="assets/music.js"></script>
 </head>
 <body>
