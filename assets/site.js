@@ -216,6 +216,101 @@
     if (e.key === 'ArrowLeft') change(index-1,-1);
   });
 
+  // Keep the real button, its cover and the viewer's return target in the grid.
+  function guideArchive() {
+    if (!window.LEN_VIEW || new URLSearchParams(location.search).get('edit') === '1') return;
+    const key = 'len.archiveHint.seen';
+    const stores = ['localStorage','sessionStorage'];
+    function seen() {
+      return stores.some(name => {
+        try { return !!window[name].getItem(key); } catch { return false; }
+      });
+    }
+    if (seen()) return;
+    let timer, card;
+    const inactive = [];
+    function keepFocus(event) {
+      if (!card.contains(event.target)) event.preventDefault();
+    }
+    function fit() {
+      // Centre the print in the actual catalogue so Back restores the same row.
+      const scale = Math.min(1,Math.max(100,innerHeight - 144) / card.offsetHeight);
+      card.style.setProperty('--fit',scale);
+      const y = (innerHeight - card.offsetHeight * scale + 48) / 2;
+      window.scrollBy({top:card.getBoundingClientRect().top - y,behavior:'instant'});
+    }
+    function finish() {
+      root.classList.remove('guiding');
+      card.classList.remove('spotlight');
+      card.style.removeProperty('--fit');
+      card.removeAttribute('aria-describedby');
+      card.querySelector('#plate-hint').remove();
+      inactive.forEach(node => {
+        if ($('#viewer').hidden || (node !== mast && node.id !== 'len-editor-launch')) node.inert = false;
+      });
+      window.removeEventListener('resize',fit);
+      document.removeEventListener('mousedown',keepFocus);
+      window.removeEventListener('popstate',finish);
+      window.removeEventListener('pagehide',finish);
+      card.removeEventListener('click',finish);
+    }
+    function check() {
+      if (document.hidden || !$('#viewer').hidden || root.classList.contains('opening') ||
+          $('dialog[open]') || !getComputedStyle(wall).getPropertyValue('--hint-ready')) return;
+      card = [...wall.querySelectorAll('.plate.ready:not(.error)')].find(btn => {
+        const r = btn.getBoundingClientRect();
+        return Math.min(r.bottom,innerHeight) - Math.max(r.top,0) >= Math.min(120,r.height * .6);
+      });
+      if (!card) return;
+      stop();
+      if (seen()) return;
+      const hint = el('span','','点击');
+      hint.id = 'plate-hint';
+      card.append(hint);
+      card.setAttribute('aria-describedby',hint.id);
+      card.classList.add('spotlight');
+      root.classList.add('guiding');
+      fit();
+      card.focus({preventScroll:true});
+      for (let child = card; child !== document.body; child = child.parentElement) {
+        for (const sibling of child.parentElement.children) {
+          // In list mode .spread uses display:contents and has no box of its own.
+          if (sibling !== child && !sibling.inert && !sibling.hidden && sibling instanceof HTMLElement) {
+            sibling.inert = true;
+            inactive.push(sibling);
+          }
+        }
+      }
+      for (const name of stores) {
+        try { window[name].setItem(key,'1'); break; } catch {}
+      }
+      // Let the original onclick measure the highlighted photo for its transition.
+      card.addEventListener('click',finish);
+      document.addEventListener('mousedown',keepFocus);
+      window.addEventListener('resize',fit);
+      window.addEventListener('popstate',finish);
+      window.addEventListener('pagehide',finish);
+    }
+    function queue() {
+      clearTimeout(timer);
+      timer = setTimeout(check,200);
+    }
+    function stop() {
+      clearTimeout(timer);
+      window.removeEventListener('scroll',queue);
+      window.removeEventListener('resize',queue);
+      document.removeEventListener('visibilitychange',queue);
+      wall.removeEventListener('load',queue,true);
+      wall.removeEventListener('click',stop);
+    }
+    window.addEventListener('scroll',queue,{passive:true});
+    window.addEventListener('resize',queue);
+    document.addEventListener('visibilitychange',queue);
+    wall.addEventListener('load',queue,true);
+    wall.addEventListener('click',stop);
+    queue();
+  }
+
   function load(button) {
     const ph = button.photo, img = button.querySelector('img');
     if (img.hasAttribute('src')) return;
@@ -381,6 +476,7 @@
   window.LEN_REFRESH = build;
   build();
   window.LEN_VIEW?.route();
+  guideArchive();
   window.LEN_START?.();
   if (location.hash && $('#viewer').hidden) requestAnimationFrame(() => {
     document.getElementById(location.hash.slice(1))?.scrollIntoView(); schedule();
