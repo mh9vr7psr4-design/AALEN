@@ -205,6 +205,9 @@
     // A range may already be buffered while WebKit is decoding frame zero.
     // Allow that decoder to finish without prolonging a refused play request.
     let grace = film.readyState >= 1 || film.buffered.length ? 5150 : 4350;
+    // Mobile WebKit can still be fetching the first range after 5s. Only
+    // extend startup for an active request, never a refusal or a later stall.
+    if (tall && !shown && !film.paused && film.networkState === HTMLMediaElement.NETWORK_LOADING) grace = 6200;
     if (shown) grace = shown >= projectionStart ? 440 : 3200;
     if (blocked) grace = wechat ? 800 : 550;
     if (film.error || (shown && buffering > 4700) || idle > grace) {
