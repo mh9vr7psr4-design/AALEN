@@ -232,14 +232,30 @@
     function keepFocus(event) {
       if (!card.contains(event.target)) event.preventDefault();
     }
-    function fit() {
+    function fit(event) {
       // Centre the print in the actual catalogue so Back restores the same row.
-      const scale = Math.min(1,Math.max(100,innerHeight - 144) / card.offsetHeight);
+      const scale = Math.min(moving() ? 1.025 : 1,Math.max(100,innerHeight - 144) / card.offsetHeight);
       card.style.setProperty('--fit',scale);
       const y = (innerHeight - card.offsetHeight * scale + 48) / 2;
-      window.scrollBy({top:card.getBoundingClientRect().top - y,behavior:'instant'});
+      window.scrollBy({top:card.getBoundingClientRect().top - y,behavior:!event && moving() ? 'smooth' : 'instant'});
+    }
+    function holdPosition() {
+      // Stop a glide before the viewer records the return position and pushes history.
+      window.scrollTo({top:scrollY,behavior:'instant'});
+      // On Back the browser can otherwise override the viewer's saved Y with #works.
+      if (history.scrollRestoration === 'auto') {
+        history.scrollRestoration = 'manual';
+        window.addEventListener('popstate',() => requestAnimationFrame(() => {
+          history.scrollRestoration = 'auto';
+        }),{once:true});
+      }
     }
     function finish() {
+      if (!$('#viewer').hidden) {
+        if (moving()) for (const bar of document.querySelectorAll('.viewTop,.viewFoot')) {
+          bar.animate([{opacity:0},{opacity:1}],{duration:360,delay:80,easing:ease,fill:'backwards'});
+        }
+      }
       root.classList.remove('guiding');
       card.classList.remove('spotlight');
       card.style.removeProperty('--fit');
@@ -252,6 +268,7 @@
       document.removeEventListener('mousedown',keepFocus);
       window.removeEventListener('popstate',finish);
       window.removeEventListener('pagehide',finish);
+      card.removeEventListener('click',holdPosition,true);
       card.removeEventListener('click',finish);
     }
     function check() {
@@ -270,8 +287,8 @@
       card.setAttribute('aria-describedby',hint.id);
       card.classList.add('spotlight');
       root.classList.add('guiding');
-      fit();
       card.focus({preventScroll:true});
+      fit();
       for (let child = card; child !== document.body; child = child.parentElement) {
         for (const sibling of child.parentElement.children) {
           // In list mode .spread uses display:contents and has no box of its own.
@@ -285,6 +302,7 @@
         try { window[name].setItem(key,'1'); break; } catch {}
       }
       // Let the original onclick measure the highlighted photo for its transition.
+      card.addEventListener('click',holdPosition,true);
       card.addEventListener('click',finish);
       document.addEventListener('mousedown',keepFocus);
       window.addEventListener('resize',fit);
