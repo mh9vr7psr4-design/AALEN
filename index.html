@@ -85,7 +85,7 @@ try {
     release();
   }, {once:true});
   const direct = params.has('work') || params.get('edit')==='1' || (location.hash && location.hash!=='#top');
-  window.LEN_FILM_URL = tall => tall ? 'assets/atrium-m.mp4?v=841' : 'assets/atrium-d.mp4';
+  window.LEN_FILM_URL = tall => tall ? 'assets/atrium-m.mp4?v=845' : 'assets/atrium-d.mp4?v=845';
   if (!direct &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
       !/2g/.test(navigator.connection?.effectiveType)) {
@@ -95,26 +95,26 @@ try {
     v.muted = v.defaultMuted = v.playsInline = true;
     v.setAttribute('webkit-playsinline','');
     v.setAttribute('x5-playsinline','');
-    v.poster = tall ? 'assets/atrium-m.jpg' : 'assets/atrium-d.jpg';
+    v.poster = tall ? 'assets/atrium-m.jpg?v=845' : 'assets/atrium-d.jpg?v=845';
     v.preload = 'auto';
     v.src = window.LEN_FILM_URL(tall);
   }
 } catch {}
 </script>
-<link rel="stylesheet" href="assets/main.css?v=841">
+<link rel="stylesheet" href="assets/main.css?v=845">
 <link rel="stylesheet" href="assets/folio.css?v=844">
 <link rel="stylesheet" href="assets/viewer.css">
 <link rel="stylesheet" href="assets/contact.css">
 <link rel="stylesheet" href="assets/editor.css">
-<script defer src="assets/data.js"></script>
+<script defer src="assets/data.js?v=845"></script>
 <script defer src="assets/init.js?v=842"></script>
 <script defer src="assets/editor.js"></script>
 <script defer src="assets/contact.js"></script>
-<script defer src="assets/viewer.js"></script>
+<script defer src="assets/viewer.js?v=845"></script>
 <script defer src="assets/camera.js"></script>
-<script defer src="assets/opening.js?v=842"></script>
+<script defer src="assets/opening.js?v=845"></script>
 <script defer src="assets/paper.js?v=842"></script>
-<script defer src="assets/site.js?v=844"></script>
+<script defer src="assets/site.js?v=845"></script>
 <script defer src="assets/music.js?v=842"></script>
 </head>
 <body>

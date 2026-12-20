@@ -251,6 +251,7 @@
       number -= 10;
     }
     const g = key && window.LEN_DATA.works.find(w => w.photos.length && w.id === 'work-'+key);
+    if (g && !params.has('photo')) number = (window.LEN_VIEW.defaultIndex?.(g) ?? 0) + 1;
     if(g) {show(g,Math.max(0,Math.min(g.photos.length-1,number-1)));return;}
     if(!viewer.hidden) {
       hide(true);scrollTo(0,history.state?.backY ?? frozenY ?? 0);origin?.focus({preventScroll:true});

@@ -31,7 +31,9 @@
     const picture = cover.lastElementChild;
     if (!picture) return;
     const img = picture.querySelector('img');
-    const ratio = picture.ratio || img.naturalWidth/img.naturalHeight || width/height;
+    // The square print and its side margin form one landscape projection.
+    const ratio = picture.classList.contains('sapling') && width > height
+      ? width/height : picture.ratio || img.naturalWidth/img.naturalHeight || width/height;
     ih = Math.max(height, width/ratio);
     iw = ih * ratio;
     [focusX,focusY] = getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
@@ -246,7 +248,7 @@
     const src = window.LEN_FILM_URL(tall);
     film.muted = film.defaultMuted = true;
     if (film.getAttribute('src') !== src) {
-      film.poster = 'assets/atrium-'+(tall ? 'm' : 'd')+'.jpg';
+      film.poster = 'assets/atrium-'+(tall ? 'm' : 'd')+'.jpg?v=845';
       film.src = src;
     }
     run();

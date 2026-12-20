@@ -135,8 +135,8 @@ nav a:after{content:"";position:absolute;bottom:4px;left:0;right:.14em;height:1p
 .opening{overscroll-behavior:none}
 #screen{position:absolute;inset:0;overflow:hidden;z-index:0;touch-action:none;background:var(--black) center / cover no-repeat}
 /* Keep frame zero on the wall while a mobile decoder warms up. */
-.opening #screen{display:block!important;background-image:url(atrium-d.jpg)}
-@media(orientation:portrait){.opening #screen{background-image:url(atrium-m.jpg)}}
+.opening #screen{display:block!important;background-image:url(atrium-d.jpg?v=845)}
+@media(orientation:portrait){.opening #screen{background-image:url(atrium-m.jpg?v=845)}}
 #screen video{display:block;width:100%;height:100%;object-fit:cover;opacity:.001}
 #screen[data-live] video{opacity:1}
 /* Illuminate the first still while the player buffers. Leave the video
@@ -154,10 +154,10 @@ nav a:after{content:"";position:absolute;bottom:4px;left:0;right:.14em;height:1p
   animation:roomIn .4s ease-out both
 }
 #screen .passage::before{
-  content:"";position:absolute;inset:0;background:center / cover no-repeat url(still-d.webp);
+  content:"";position:absolute;inset:0;background:center / cover no-repeat url(still-d.webp?v=845);
   animation:roomPush 3.6s cubic-bezier(.44,0,.72,.55) both
 }
-@media(orientation:portrait){#screen .passage::before{background-image:url(still-m.webp)}}
+@media(orientation:portrait){#screen .passage::before{background-image:url(still-m.webp?v=845)}}
 #screen .flight{
   position:absolute;left:50%;top:47%;width:min(65vw,36vh);height:auto;color:#152932;
   animation:crossRoom 2.45s cubic-bezier(.22,.54,.55,.9) both
@@ -245,6 +245,25 @@ nav a:after{content:"";position:absolute;bottom:4px;left:0;right:.14em;height:1p
 }
 @media(orientation:portrait) and (max-aspect-ratio:1/2){.inscription{bottom:max(20%,132px)}}
 @media(max-height:650px) and (orientation:portrait){.inscription{bottom:19%}.rail{bottom:4svh}}
+/* Keep the caption in the dark band between the sapling and the portrait. */
+#cover picture.sapling img{background:no-repeat var(--aim) / cover}
+@media(orientation:landscape){
+  #cover[data-sapling] ~ .inscription{top:43%}
+  #cover picture.sapling{background-color:#070712}
+  #cover picture.sapling:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#e46b59,#bd4735 22%,#592317 27%,#110e0c 33%,#050510 58%)}
+  #cover picture.sapling img{
+    width:min(100%,118vh);width:min(100%,118svh);left:auto;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);
+    mask-image:linear-gradient(90deg,transparent,#000 20%)
+  }
+  #cover[data-sapling]:after{background:linear-gradient(180deg,#0a0f1140,transparent 22%,transparent 74%,#080e0f9c),linear-gradient(90deg,#05060d78,transparent 66%)}
+}
+@media(orientation:portrait){
+  #cover[data-sapling] ~ .inscription{top:42%;bottom:auto;transform:translateY(-50%)}
+  #cover[data-sapling] ~ .inscription #edition.long{--size:min(12.6vw,7.5svh)}
+  #cover[data-sapling] ~ .inscription .caption{margin-bottom:.5em}
+  #cover[data-sapling]:after{background:linear-gradient(180deg,#08090d66,transparent 21%,#05051120 42%,transparent 60%,#05061318 79%,#07081385)}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.r-wing{transform:scaleX(-1)}}
 
 @media(max-width:920px){.down{display:none}}

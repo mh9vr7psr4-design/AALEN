@@ -17,17 +17,18 @@
   // Curation references the existing photos by stable source, even after reordering.
   const originals = window.LEN_DATA.works;
   const original = (id, n) => originals.find(g => g.id === 'work-' + id)?.photos[n - 1]?.src;
+  const rebirth = 'work-12-13.jpg';
   const featured = [
     [10, 'work-10-02.jpg', 'work-10-06.jpg', '65% 41%', '58% 42%'],
     [13, 'work-13-03.jpg', 'work-13-08.jpg', '64% 46%', '50% 45%'],
     [12, 'work-12-02.jpg', 'work-12-01.webp', '45% 57%', '48% 35%'],
-    [18, 'work-12-10.jpg', 'work-12-11.jpg', '53% 42%', '36% 35%'],
+    [18, rebirth, rebirth, '50% 43%', '29% 50%'],
     [17, 'work-17-08.webp', 'work-17-07.webp', '65% 48%', '53% 45%'],
     [11, 'work-11-04.jpg', 'work-11-02.jpg', '72% 40%', '62% 50%']
   ];
-  const sequence = [13,10,12,18,17,11,1,4,2,3,14,15,5,16,6];
-  const choices = {13:8,10:7,12:2,18:4,17:4,5:1,11:2,1:3,4:1,2:3,3:7,14:2,15:1,6:3,16:4};
-  const preferred = Object.fromEntries(sequence.map(id => [id, original(id, choices[id])]));
+  const sequence = [13,10,12,18,17,11,1,4,2,3,14,15,5,16,6,9];
+  const choices = {13:8,10:7,12:2,17:4,5:1,11:2,1:3,4:1,2:3,3:7,14:2,15:1,6:3,16:4,9:1};
+  const preferred = Object.fromEntries(sequence.map(id => [id, id===18 ? 'assets/'+rebirth : original(id, choices[id])]));
   const indexOf = (g, source) => g.customCover ? 0 : Math.max(0, g.photos.findIndex(ph => ph.src === source));
   const resting = $('.preface .again'), seed = $('#edition .seed');
   const traveler = $('.traveler'), rail = $('.rail');
@@ -134,14 +135,17 @@
     const compact = verticalNow || navigator.connection?.saveData || innerWidth<950;
     const url = compact ? ph.view || ph.src : ph.src;
     const picture = el('picture'), img = new Image();
+    const sapling = ph.src === 'assets/'+rebirth;
+    if (sapling) picture.className = 'sapling';
     picture.style.setProperty('--aim', (verticalNow ? slide.y : slide.x) || '50% 50%');
     picture.style.setProperty('--square',g.id==='work-18' || g.id==='work-12' ? '38% 46%' : g.id==='work-17' ? '37% 47%' : '59% 46%');
     picture.ratio = ph.w / ph.h;
     // Keep the same portrait visible if a large image is still travelling over
     // the network when the film reaches the wall.
     if (ph.thumb && ph.thumb !== url && (!img.complete || !img.naturalWidth)) {
-      picture.style.backgroundImage = 'url("' + ph.thumb + '")';
-      img.onload = () => picture.style.removeProperty('background-image');
+      const preview = sapling ? img : picture;
+      preview.style.backgroundImage = 'url("' + ph.thumb + '")';
+      img.onload = () => preview.style.removeProperty('background-image');
     }
     const backup = [ph.view,ph.src,ph.thumb].filter(path => path && path !== url);
     function recover() {
@@ -163,6 +167,7 @@
     const retiring = cover.lastElementChild;
     const animate = !reset && moving() && retiring;
     cover.toggleAttribute('data-light', ['work-11','work-17'].includes(g.id));
+    cover.toggleAttribute('data-sapling', sapling);
     if (animate) {
       cover.replaceChildren(retiring,picture);
       retiring.getAnimations().forEach(a => a.cancel());
@@ -492,6 +497,8 @@
     schedule();
   }));
   window.LEN_REFRESH = build;
+  // Unnumbered album links use the new cover. Keep existing numbered links intact.
+  if (window.LEN_VIEW) window.LEN_VIEW.defaultIndex = g => g.id === window.LEN_DATA.splitSeries ? indexOf(g, 'assets/'+rebirth) : 0;
   build();
   window.LEN_VIEW?.route();
   guideArchive();
